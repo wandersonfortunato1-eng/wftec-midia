@@ -254,6 +254,13 @@ Nunca deixe o dia sem post e nunca reposte um vídeo antigo.
 - Trial Reels × normais: ainda sem comparação (nenhum Trial Reels saiu).
 - Conclusão: sem dado novo. Manter o que funcionou: Sindicatos com "seu cliente" e número real do D1; Double Check com uma dor concreta.
 
+**Leitura de 01/12/2026 (posts de 23/11 a 30/11, via Metricool):**
+- **O problema continua:** TODOS os posts agendados pela rotina de 23 a 30/11 (Reels e Stories, inclusive os de 30/11) ficaram com status ERROR, "You have reached your Metricool account limit". Nada foi ao ar pela terceira semana seguida. O Wanderson foi avisado de novo em 30/11.
+- Reels e feed: nenhum dado na semana (nada publicado).
+- Seguidores: 487 (22/11) → 486 (23 a 29/11), −1 na semana.
+- Trial Reels × normais: ainda sem comparação (nenhum Trial Reels saiu).
+- Conclusão: sem dado novo. Manter Sindicatos com "seu cliente" + número real do D1 e Double Check com uma dor concreta.
+
 **Atualização:** o Metricool só tem dados a partir de 29/10. Toda segunda-feira, leia as métricas de Reels da semana anterior com `getAnalyticsDataByMetrics`:
 - Campos: `IGRE02` (data), `IGRE03` (texto), `IGRE23` (visualizações), `IGRE11` (alcance), `IGRE24` (tempo médio), `IGRE27` (retenção), `IGRE21` (compartilhamentos), `IGRE12` (salvamentos).
 - Anote as conclusões aqui e ajuste ganchos e temas.
