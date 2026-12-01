@@ -1,0 +1,6 @@
+Diferença de centavos atrasa a conferência da folha?
+No Double Check Folha, você envia o espelho do mês passado e o deste mês, em PDF do SCI, Excel ou CSV.
+Ele compara funcionário por funcionário e verba por verba. Até a diferença de um centavo aparece.
+Defina uma tolerância em reais. Diferença até esse valor não entra na lista.
+Marque ver só o que tem diferença, e sobra o que pesa. Depois, exporte em Excel, CSV ou PDF.
+Double Check Folha. Confira o que importa. Fale com a gente no WhatsApp do perfil.
