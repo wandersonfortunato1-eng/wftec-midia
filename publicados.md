@@ -97,3 +97,7 @@ Uma linha por post. A rotina diária lê isto para não repetir tema.
 | 2026-12-01 11:49 | Story | Story do Reels Sindicatos notificações do dia | (mesmo vídeo) | 448605877 |
 | 2026-12-01 18:37 | Trial Reels NOVO | Double Check Folha: filtro por centro de custo, vídeo novo (a folha do seu cliente subiu, foi qual setor? loja, escritório e depósito; admitido, saiu, férias, valor que mudou; ver só o que tem diferença) | 2026-12/2026-12-01-centro-custo-setor/video.mp4 | 448605779 |
 | 2026-12-01 18:39 | Story | Story do Reels Double Check centro de custo | (mesmo vídeo) | 448605888 |
+| 2026-12-02 11:47 | Reels NOVO (almoço) | Double Check Folha: tolerância em reais (diferença de centavos atrasa a conferência? verba por verba; diferença até a tolerância não entra na lista; ver só o que tem diferença; exportar Excel, CSV ou PDF) | 2026-12/2026-12-02-tolerancia-reais/video.mp4 | 450245079 |
+| 2026-12-02 11:49 | Story | Story do Reels Double Check tolerância em reais | (mesmo vídeo) | 450245208 |
+| 2026-12-02 18:37 | Reels NOVO | Sindicatos: convenção vencendo em 60 dias, vídeo novo (o de 13/11 não foi ao ar; a convenção do seu cliente vence nos próximos 60 dias? 2.520 convenções coletivas do acervo vencem de 02/12/2026 a 31/01/2027, D1 01/12: 1.552 + 968 escaneadas; Minhas empresas; filtros vencendo em 60 dias / já vencido sem substituto e data-base em 45 dias) | 2026-12/2026-12-02-vencendo-60-dias/video.mp4 | 450245118 |
+| 2026-12-02 18:39 | Story | Story do Reels Sindicatos convenção vencendo em 60 dias | (mesmo vídeo) | 450245224 |
