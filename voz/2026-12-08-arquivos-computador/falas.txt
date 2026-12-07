@@ -1,0 +1,7 @@
+Dá receio de mandar a folha do cliente para a internet?
+No Double Check Folha, os arquivos são lidos no seu computador, sem ficarem guardados.
+Você envia o espelho do mês passado e o deste mês, em PDF do SCI, Excel ou CSV.
+Ele compara funcionário por funcionário, verba por verba: quem foi admitido, quem saiu, quem está de férias.
+A auditoria de folha aponta salário abaixo do mínimo, líquido negativo e salário-família indevido.
+Depois, exporte em Excel, CSV ou relatório em PDF para o cliente.
+Double Check Folha. Confere a folha sem guardar o arquivo do cliente. Fale com a gente no WhatsApp do perfil.
