@@ -261,6 +261,14 @@ Nunca deixe o dia sem post e nunca reposte um vídeo antigo.
 - Trial Reels × normais: ainda sem comparação (nenhum Trial Reels saiu).
 - Conclusão: sem dado novo. Manter Sindicatos com "seu cliente" + número real do D1 e Double Check com uma dor concreta.
 
+**Leitura de 08/12/2026 (Reels de 30/11 a 07/12, via Metricool):**
+- **Os posts voltaram a sair a partir de 01/12.** O limite do Metricool ainda aparece às vezes: o Reels de 07/12 11:47 (Double Check férias ou erro) deu ERROR de novo ("account limit") e foi reenviado às 13:32, quando saiu.
+- Reels: "Quantos documentos sindicais novos saem num dia só?" (Sindicatos, notificações do dia com o número real do D1, 01/12 11:47) foi disparado o melhor: **184 visualizações, alcance 133, 2 compartilhamentos**, tempo médio 3,5 s. Depois, "Convenção, acordo, aditivo ou circular" (Sindicatos, tipos de documento com números do D1, 03/12): 57 visualizações, alcance 39, 1 compartilhamento. Os outros ficaram entre 11 e 20 (vencendo em 60 dias 20; ficha + comunicado 15; Double Check busca pelo nome 11, tempo médio 6,3 s; tolerância em reais 11).
+- Feed: nenhum post de feed (só Reels).
+- Seguidores: 485 (30/11 a 04/12) → 486 (05/12), +1 na semana.
+- **Trial Reels × normais:** os dois Trial Reels (Double Check, 01/12 e 03/12) aparecem com 0 visualizações no Metricool, contra 11 a 15 dos Reels normais de Double Check. Pode ser que o Metricool não leia as métricas de Trial Reels; conferir no app do Instagram antes de concluir.
+- Conclusão: o que mais alcança é **Sindicatos + número real do D1 de um dia ou de uma semana, falando do "seu cliente"**. O Double Check segura mais a atenção (6 s) quando mostra um caso concreto. Seguir com Sindicatos e números do D1 no almoço e uma dor concreta no Double Check.
+
 **Atualização:** o Metricool só tem dados a partir de 29/10. Toda segunda-feira, leia as métricas de Reels da semana anterior com `getAnalyticsDataByMetrics`:
 - Campos: `IGRE02` (data), `IGRE03` (texto), `IGRE23` (visualizações), `IGRE11` (alcance), `IGRE24` (tempo médio), `IGRE27` (retenção), `IGRE21` (compartilhamentos), `IGRE12` (salvamentos).
 - Anote as conclusões aqui e ajuste ganchos e temas.
