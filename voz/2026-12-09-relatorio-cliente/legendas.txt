@@ -1,0 +1,6 @@
+O cliente perguntou por que a folha mudou?
+No Double Check Folha, você envia o espelho do mês passado e o deste mês, em PDF do SCI, Excel ou CSV.
+Ele compara funcionário por funcionário, verba por verba, e mostra cada valor que mudou.
+Marque ver só o que tem diferença e filtre por verba, centro de custo ou funcionário.
+Depois, exporte em Excel, CSV ou relatório em PDF, pronto para mandar ao cliente.
+Double Check Folha. A explicação da folha num arquivo só. Fale com a gente no WhatsApp do perfil.
