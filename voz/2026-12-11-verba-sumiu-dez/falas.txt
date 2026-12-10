@@ -1,0 +1,7 @@
+Uma verba sumiu da folha do seu cliente?
+Fechou o mês e o líquido mudou. Mas qual verba faltou, e de quem?
+No Double Check Folha, você envia o espelho do mês passado e o deste mês, em PDF do SCI, Excel ou CSV.
+Ele compara funcionário por funcionário, verba por verba. Marque ver só o que tem diferença.
+A verba que estava no mês passado e não veio neste mês aparece na lista. Filtre pela verba e veja quem ficou sem ela.
+Exporte para Excel, CSV ou relatório em PDF.
+Double Check Folha. Nenhuma verba some sem você ver. Fale com a gente no WhatsApp do perfil.
