@@ -269,6 +269,14 @@ Nunca deixe o dia sem post e nunca reposte um vídeo antigo.
 - **Trial Reels × normais:** os dois Trial Reels (Double Check, 01/12 e 03/12) aparecem com 0 visualizações no Metricool, contra 11 a 15 dos Reels normais de Double Check. Pode ser que o Metricool não leia as métricas de Trial Reels; conferir no app do Instagram antes de concluir.
 - Conclusão: o que mais alcança é **Sindicatos + número real do D1 de um dia ou de uma semana, falando do "seu cliente"**. O Double Check segura mais a atenção (6 s) quando mostra um caso concreto. Seguir com Sindicatos e números do D1 no almoço e uma dor concreta no Double Check.
 
+**Leitura de 15/12/2026 (Reels de 07/12 a 14/12, via Metricool):**
+- **O limite voltou a travar tudo:** TODOS os posts agendados pela rotina de 08, 09, 10, 11 e 14/12 (Reels, Trial Reels e Stories) ficaram com status ERROR, "You have reached your Metricool account limit". Nada disso foi ao ar. O Wanderson foi avisado em 14/12.
+- Só saíram os dois Reels de 07/12: "Circular do sindicato do seu cliente" (Sindicatos, 171 circulares em 30 dias, D1): **57 visualizações, alcance 42, 1 compartilhamento**, tempo médio 3,5 s; "Férias ou erro" (Double Check): 12 visualizações, alcance 8, tempo médio 4,5 s.
+- Feed: nenhum post de feed.
+- Seguidores: 487 (07/12) → 486/487 (08 a 13/12), estável (+1 e −2 nos ganhos/perdas diários).
+- Trial Reels × normais: sem comparação (nenhum Trial Reels saiu na semana).
+- Conclusão: de novo, Sindicatos + "seu cliente" + número real do D1 rende mais que Double Check. Manter. Os ângulos de 08 a 14/12 podem voltar com vídeo novo quando o limite for resolvido.
+
 **Atualização:** o Metricool só tem dados a partir de 29/10. Toda segunda-feira, leia as métricas de Reels da semana anterior com `getAnalyticsDataByMetrics`:
 - Campos: `IGRE02` (data), `IGRE03` (texto), `IGRE23` (visualizações), `IGRE11` (alcance), `IGRE24` (tempo médio), `IGRE27` (retenção), `IGRE21` (compartilhamentos), `IGRE12` (salvamentos).
 - Anote as conclusões aqui e ajuste ganchos e temas.
