@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+/*BASE*/
+.kin{position:absolute;inset:0;z-index:4;opacity:0}
+.hq{position:absolute;left:60px;right:60px;text-align:center;font-family:Archivo;font-style:italic;font-weight:900;color:#fff;letter-spacing:-3px;line-height:1.02;opacity:0}
+.emp{position:absolute;width:300px;padding:18px 20px;border-radius:16px;background:#221e1c;border:1px solid #3A3330;opacity:0}
+.emp i{display:block;height:16px;border-radius:8px;background:#3A3330;margin-bottom:12px}
+.emp b{display:block;font:600 18px Mono;color:#6b625d}
+.app{position:relative;width:960px;padding:26px 28px}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:24px}
+.tab{font-size:27px;font-weight:600;color:var(--muted);padding:12px 14px;border-bottom:4px solid transparent;margin-bottom:-2px;white-space:nowrap;display:flex;gap:8px;align-items:center}
+.tab.on{color:var(--act);border-color:var(--ac)}
+.tag{display:inline-block;font:700 26px Plex;padding:8px 18px;border-radius:999px;white-space:nowrap}
+.t-ok{background:var(--oks);color:#1E6B3E}.t-at{background:#FBF0D9;color:#8A5A0B}.t-ne{background:#F3EDE9;color:#4a4542}.t-nv{background:var(--ac);color:#fff}.t-db{background:#E3EEFA;color:#2B5C99}
+.file{display:flex;align-items:center;gap:26px;padding:36px 34px;border:3px dashed #E2B9A6;border-radius:24px;background:#FFF8F4}
+.file .ic{width:84px;height:100px;border-radius:14px;background:#1E8E4E;color:#fff;display:grid;place-items:center;font:700 24px Mono;flex:none}
+.bar{height:14px;border-radius:7px;background:#EFE9E5;overflow:hidden;margin-top:14px}.bar div{height:100%;width:0;background:var(--ac)}
+.cols{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.cols span{font:600 30px Mono;padding:14px 22px;border-radius:14px;background:#fff;border:2px solid var(--line);opacity:0}
+.cols span.ob{border-color:var(--ac);color:var(--act)}
+.st{display:flex;align-items:center;gap:28px;background:#fff;border:2px solid var(--line);border-radius:24px;padding:38px 34px;margin-bottom:24px;opacity:0;box-shadow:0 10px 26px rgba(60,40,30,.07)}
+.st .n{flex:none;width:72px;height:72px;border-radius:50%;background:var(--ac);color:#fff;font:italic 900 38px Archivo;display:grid;place-items:center}
+.st b{font-size:44px;display:block}.st small{font-size:30px;color:var(--muted)}
+.st.on{border-color:var(--ac);background:#FFF6F1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:36px 0;border-top:1px solid var(--line);opacity:0}
+.row:first-child{border-top:0}
+.row small{display:block;font:500 26px Mono;color:var(--muted);margin-top:8px}
+.cand{display:flex;align-items:center;gap:20px;padding:34px 28px;border:2px solid var(--line);border-radius:20px;margin-top:24px;background:#fff;opacity:0}
+.cand .btn{flex:none;font:700 26px Plex;padding:14px 22px;border-radius:12px;background:#F3EDE9;color:#4a4542}
+.cand.on{border-color:var(--ok);background:#F2FAF5}.cand.on .btn{background:var(--ok);color:#fff}
+.cand div{font-size:32px;line-height:1.3}.cand small{display:block;font-size:25px;color:var(--muted);margin-top:4px}
+.av{border:3px solid var(--ac);background:#FFF6F1;border-radius:24px;padding:34px 32px;margin-top:28px;opacity:0}
+.av .t{font-size:38px;font-weight:700;line-height:1.25}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.chips .chip{font-size:30px;padding:12px 24px;opacity:0}
+
+.row{padding:44px 0}.row small{font-size:31px;margin-top:12px}.tag{font-size:30px;padding:10px 22px}.row .mask{height:34px}.tab{font-size:30px}.av .t{font-size:42px}
+.flts{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.flts span{font:700 27px Plex;padding:12px 22px;border-radius:999px;background:#fff;border:2px solid var(--line);color:#4a4542;opacity:0}
+.flts span.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.cnt2{display:flex;align-items:baseline;gap:18px;margin:4px 0 14px 6px}.cnt2 .disp{font-size:92px;color:var(--ac)}.cnt2 span{font-size:30px;color:var(--muted)}
+.row.hl{background:#FFF6F1}
+.t-vd{background:var(--bads);color:var(--bad)}
+.hist{border:2px solid var(--line);background:#fff;border-radius:22px;padding:26px 30px;margin-top:26px;opacity:0}
+.hist .k2{font:600 22px Mono;letter-spacing:1.5px;color:var(--muted);margin-bottom:14px}
+.hist .l{font-size:30px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ci{flex:none;font:700 28px Plex;padding:16px 28px;border-radius:14px;background:var(--ac);color:#fff}
+.ci.ok{background:var(--oks);color:#1E6B3E}
+.nt{text-align:center;margin-top:30px;opacity:0}.nt span{display:inline-block;font:700 32px Plex;padding:18px 32px;border-radius:999px;background:var(--oks);color:#1E6B3E}
+
+.big2{text-align:center;margin-top:40px;opacity:0}.big2 .disp{font-size:230px;line-height:1;color:var(--ac)}.big2 div.s{font-size:38px;color:var(--muted);margin-top:8px}
+.ufb{margin-top:46px}
+.ufb .l{display:flex;align-items:center;gap:18px;margin-bottom:20px;opacity:0}
+.ufb .l b{width:70px;font:700 34px Mono}.ufb .l .br{height:46px;border-radius:12px;background:var(--ac)}.ufb .l span{font:700 32px Mono;color:var(--act)}
+.tg{display:flex;background:#EFE9E5;border-radius:999px;padding:6px;margin:0 0 26px;width:max-content}
+.tg span{font:700 30px Plex;padding:14px 30px;border-radius:999px;color:#6b625d}
+.tg span.on{background:var(--ac);color:#fff}
+.dc{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px 26px;border-radius:20px;border:2px solid var(--line);margin-bottom:16px;opacity:0}
+.dc b{font-size:32px;display:block}.dc small{font:500 25px Mono;color:var(--muted)}
+.dc.cv{background:#fff}.dc.ac{background:#EEF8F1;border-color:#BFE3CB}.dc.ad{background:#FFF8E1;border-color:#F0DB9B}.dc.ci2{background:#EEF4FC;border-color:#BCD3EE}
+
+.xr{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:30px 0;border-top:1px solid var(--line);opacity:0}
+.xr:first-child{border-top:0}
+.xr small{display:block;font:500 27px Plex;color:var(--muted);margin-top:10px}
+.xbtn{display:inline-flex;align-items:center;gap:14px;font:700 36px Plex;padding:22px 36px;border-radius:18px;background:#1E8E4E;color:#fff;box-shadow:0 14px 30px rgba(30,142,78,.3)}
+.xf{display:flex;align-items:center;gap:26px;margin-top:34px;padding:28px 30px;border-radius:22px;background:#F2FAF5;border:2px solid #9ED3B2;opacity:0}
+.xf .ic{width:84px;height:100px;border-radius:14px;background:#1E8E4E;color:#fff;display:grid;place-items:center;font:700 24px Mono;flex:none}
+.xf b{font:700 36px Mono}
+
+.cal1{width:500px;margin:20px auto 0;border-radius:36px;overflow:hidden;background:#fff;border:2px solid var(--line);box-shadow:0 24px 60px rgba(60,40,30,.16);text-align:center;opacity:0}
+.cal1 .m{background:var(--ac);color:#fff;font:700 44px Plex;padding:20px;letter-spacing:6px}.cal1 .dd{font:italic 900 270px/1.05 Archivo;padding:6px 0 20px}
+.n13{text-align:center;margin-top:44px;opacity:0}.n13 .disp{font-size:190px;color:var(--ac)}.n13 p{font-size:40px;font-weight:600;line-height:1.3}.n13 small{display:block;font:500 25px Mono;color:var(--muted);margin-top:16px}
+.sheet{position:relative;background:#fff;border:2px solid #CFE3D6;border-radius:20px;overflow:hidden;opacity:0;box-shadow:0 16px 44px rgba(60,40,30,.10)}
+.sheet .g{display:grid;grid-template-columns:170px 262px 196px 172px 1fr;align-items:center}
+.sheet .g>*{padding:0 16px}
+.sheet .h{background:#1E8E4E;color:#fff;font:700 26px Plex;height:72px;white-space:nowrap}.sheet .h span{line-height:72px}
+.sheet .r{position:absolute;left:0;right:0;height:92px;font:500 27px Plex;border-top:1px solid #E1EBE5;white-space:nowrap;background:#fff;opacity:0}
+.sheet .r .mask{height:28px;display:block;padding:0;margin-left:16px}
+.sheet .r .v{font:600 27px Mono}.sheet .r.on{background:#FFF1EA}.sheet .r.on .v{color:var(--act)}
+.sheet .st{display:inline;padding:0;margin:0;border:0;box-shadow:none;background:none;opacity:1;font:700 25px Plex}
+</style></head><body>
+<div id="bgnum"></div>
+<div id="dark"></div>
+<div id="brand"><span id="mini"></span><span>WF<b>tec</b></span></div>
+<div id="dots"><i></i><i></i><i></i><i></i></div>
+<div class="kin" id="hook">
+  <div id="emps"></div>
+  <div class="hq" id="hq1" style="top:400px;font-size:124px;text-shadow:0 0 40px #141312">Quantas convenções dos <span style="color:var(--ac)">seus clientes</span></div>
+  <div class="hq" id="hq2" style="top:1110px;font-size:150px;text-shadow:0 0 30px #141312,0 0 30px #141312">vencem em <span style="color:var(--ac)">31/12?</span></div>
+</div>
+<div id="ttl">
+  <div class="tt" id="t1"><div class="big">01</div><div class="k">ACERVO DA WFTEC</div><div class="n">Um dia. <em>1.306</em> convenções.</div><div class="d">Só as registradas no Mediador.</div></div>
+  <div class="tt" id="t2"><div class="big">02</div><div class="k">MINHAS EMPRESAS</div><div class="n">A convenção de <em>cada cliente.</em></div><div class="d">Com o sindicato dele do lado.</div></div>
+  <div class="tt" id="t3"><div class="big">03</div><div class="k">EXPORTAR EXCEL</div><div class="n">Tudo numa <em>planilha.</em></div><div class="d">Uma linha por empresa.</div></div>
+  <div class="tt" id="t4"><div class="big">04</div><div class="k">NA SUA PLANILHA</div><div class="n">Ordene pela <em>vigência.</em></div><div class="d">O que vence antes fica no topo.</div></div>
+</div>
+<div id="stage">
+  <div class="sc" id="s1">
+    <div class="cal1" id="cal"><div class="m">DEZEMBRO</div><div class="dd">31</div></div>
+    <div class="n13" id="bg"><div class="disp" id="cnt">0</div><p>convenções coletivas vencem nesse dia</p><small>acervo da WFtec · Mediador · 16/12/2026</small></div>
+  </div>
+  <div class="sc" id="s2">
+    <div class="card app" id="app2" style="padding:26px 32px;opacity:0"><div style="font:700 36px Plex;margin-bottom:6px">Minhas empresas</div><div id="cl"></div></div>
+  </div>
+  <div class="sc" id="s3">
+    <div style="text-align:center"><span class="xbtn" id="xb" style="opacity:0">⬇ Exportar Excel</span></div>
+    <div class="sheet" id="sh" style="margin-top:44px;height:634px"><div class="g h"><span>Empresa</span><span id="hc">Convenção</span><span id="hv">Vigência</span><span id="hd">Data-base</span><span id="hs">Situação</span></div><div id="rw"></div></div>
+  </div>
+</div>
+<div id="outro">
+  <div class="abs" id="oLogo" style="left:390px;top:280px;width:300px;height:300px"></div>
+  <div class="abs" id="oTxt" style="left:60px;right:60px;top:620px;text-align:center">
+    <div class="disp" style="font-size:150px">WF<em>tec</em></div>
+    <div style="font-size:38px;color:var(--muted);margin-top:10px">Ferramenta de Sindicatos · a virada do ano numa planilha</div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:40px" id="oList"><span class="chip" style="font-size:26px;padding:10px 20px">Minhas empresas</span><span class="chip ac" style="font-size:26px;padding:10px 20px">Exportar Excel</span><span class="chip" style="font-size:26px;padding:10px 20px">Vigência e data-base</span></div>
+    <div style="margin-top:50px;display:inline-flex;align-items:center;gap:16px;background:var(--ac);color:#fff;font-size:44px;font-weight:700;padding:28px 44px;border-radius:24px;box-shadow:0 18px 40px rgba(241,90,37,.35)" id="oCta">Chama no WhatsApp (link na bio)</div>
+    <div class="mono" style="font-size:38px;color:var(--act);margin-top:30px">wftec.com.br</div>
+  </div>
+</div>
+<div class="ilu" id="ilu">exemplos ilustrativos</div>
+<div id="leg"><span></span></div>
+<div id="flash"></div>
+<script>
+const LOGO = `__LOGO__`;
+const TL = __TIMELINE__;
+const I = TL.ini, C = TL.cue || {};
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const eout = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const back = (x) => { x = clamp(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const sz = (w) => LOGO.replace("<svg ", `<svg style="width:${w}px;height:${w}px" `);
+$("mini").innerHTML = sz(52); $("oLogo").innerHTML = sz(300);
+const pop = (id, t, a, dy = 40) => { const q = back(seg(t, a, a + .4)); const e = $(id); e.style.opacity = clamp(q * 1.6); e.style.transform = `translateY(${(1 - clamp(q)) * dy}px) scale(${.94 + .06 * clamp(q)})`; return q; };
+const slam = (id, t, a, s0 = 1.8) => { const q = back(seg(t, a, a + .3)); const e = $(id); e.style.opacity = clamp(q * 2.5); e.style.transform = `scale(${s0 - (s0 - 1) * clamp(q)})`; return q; };
+const shake = (t, a) => { const d = t - a; return d > 0 && d < .25 ? Math.sin(d * 90) * 12 * (1 - d / .25) : 0; };
+const cu = (k, d) => (C[k] !== undefined ? C[k] : d);
+{ const W = ["CNPJ", "CNAE", "CCT", "ACT", "aditivo", "piso", "data-base", "RN", "SP", "Nova", "Ciente"]; let s = ""; for (let r = 0; r < 60; r++) { let l = ""; for (let c = 0; c < 9; c++) l += (((r * 7 + c * 13) % 5 === 0) ? W[(r + c) % W.length] : String((r * 9301 + c * 49297) % 99999).padStart(5, "0")) + "   "; s += l + "\n"; } $("bgnum").textContent = s; }
+const NE = 14;
+$("emps").innerHTML = Array.from({ length: NE }, (_, i) => `<div class="emp" id="m${i}" style="left:${40 + (i * 317) % 720}px;top:${120 + (i * 461) % 1500}px"><i style="width:${60 + (i * 37) % 35}%"></i><b>CNPJ ••.•••.•••/0001-••</b></div>`).join("");
+const CL = [["Comércio varejista · RN", "Convenção coletiva", "t-at", "Vence em 31/12"], ["Hotéis e restaurantes · RN", "Convenção coletiva", "t-ok", "Vigente"], ["Construção civil · PB", "Convenção coletiva", "t-ok", "Vigente"], ["Transportes · PE", "Convenção coletiva", "t-at", "Vence em 31/12"], ["Condomínios · CE", "Convenção coletiva", "t-ok", "Vigente"]];
+$("cl").innerHTML = CL.map((d, i) => `<div class="xr" id="c${i}"><div><span class="mask" style="width:${240 + (i * 53) % 90}px;height:32px"></span><small>${d[0]} · ${d[1]}</small></div><span class="tag ${d[2]}">${d[3]}</span></div>`).join("");
+const RW = [["Construção civil", "30/04/2027", "01/05", 0], ["Comércio varej.", "31/12/2026", "01/01", 1], ["Hotéis e rest.", "31/10/2027", "01/11", 0], ["Transportes", "31/12/2026", "01/01", 1], ["Condomínios", "28/02/2027", "01/03", 0], ["Supermercados", "31/12/2026", "01/01", 1]];
+const ORD = [4, 0, 5, 1, 3, 2];
+$("rw").innerHTML = RW.map((r, i) => `<div class="g r" id="r${i}"><i class="mask" style="width:${120 + (i * 37) % 40}px"></i><span class="cx">${r[0]}</span><span class="v">${r[1]}</span><span class="b">${r[2]}</span><span><b class="st" style="color:${r[3] ? "#8A5A0B" : "#1E6B3E"}">${r[3] ? "Vencendo" : "Vigente"}</b></span></div>`).join("");
+const SC = ["s1", "s2", "s3"], TT = ["t1", "t2", "t3", "t4"];
+window.render = function (t) {
+  const S = TL.seg; let k = 0; for (let i = 0; i < S.length; i++) if (t >= S[i].ini) k = i;
+  const L = t - S[k].ini, D = S[k].fim - S[k].ini;
+  const fade = Math.min(seg(L, 0, .2), 1 - seg(t, S[k].fim - .18, S[k].fim));
+  let fl = 0; for (let i = 1; i < S.length; i++) { const d = t - S[i].ini; if (d >= 0 && d < .22) fl = Math.max(fl, 1 - d / .22); } $("flash").style.opacity = fl * .85;
+  $("bgnum").style.transform = `translateY(${-(t * 22) % 400}px)`;
+  let sx = 0, sc = null, tt = null, isO = false;
+  if (k === 0) {
+    $("hook").style.opacity = 1 - seg(L, D - .2, D);
+    for (let i = 0; i < NE; i++) { const a = .05 + i * .1; const q = back(seg(L, a, a + .3)); const e = $("m" + i); e.style.opacity = clamp(q * 2) * .9; e.style.transform = `scale(${.7 + .3 * clamp(q)}) rotate(${((i % 5) - 2) * 3}deg) translateY(${-L * 14}px)`; }
+    $("hq1").style.opacity = 1; $("hq1").style.transform = `scale(${1.06 - .06 * eout(seg(L, 0, .35))})`;
+    slam("hq2", L, I + cu("vence", 2.2), 1.6); sx += shake(L, I + cu("vence", 2.2) + .2);
+  } else $("hook").style.opacity = 0;
+  $("dark").style.opacity = k === 0 ? 1 : 0;
+  if (k === 1) { sc = "s1"; tt = "t1";
+    pop("cal", L, .1, 40); const n = I + cu("num", 2.6); pop("bg", L, n - .3, 30);
+    $("cnt").textContent = Math.round(1306 * eout(seg(L, n - .2, n + 1.2))).toLocaleString("pt-BR"); sx += shake(L, n + 1.2) * .4;
+  }
+  if (k === 2) { sc = "s2"; tt = "t2"; pop("app2", L, .1, 40);
+    for (let i = 0; i < 5; i++) { const a = .25 + i * .3; $("c" + i).style.opacity = seg(L, a, a + .3); } }
+  if (k === 3 || k === 4) { sc = "s3"; tt = k === 3 ? "t3" : "t4";
+    const xe = I + cu("excel", .4), o = k === 4 ? eout(seg(L, I + cu("ordene", .3), I + cu("ordene", .3) + .9)) : 0;
+    if (k === 3) { pop("xb", L, .05, 30); $("xb").style.transform = `scale(${1 - .1 * Math.sin(seg(L, xe - .15, xe + .25) * Math.PI)})`; pop("sh", L, xe + .4, 60); } else { $("xb").style.opacity = 1; $("xb").style.transform = ""; $("sh").style.opacity = 1; $("sh").style.transform = ""; }
+    for (let i = 0; i < 6; i++) { const e = $("r" + i), a = xe + .7 + i * .12; e.style.opacity = k === 4 ? 1 : seg(L, a, a + .25); e.style.top = (72 + 93.5 * (i + (ORD[i] - i) * o)) + "px"; e.className = "g r" + (k === 4 && RW[i][3] && o > .9 ? " on" : ""); }
+    [["hc", "conv"], ["hv", "vig"], ["hd", "dba"], ["hs", "sit"]].forEach(([id, c], i) => { const a = I + cu(c, 3 + i); $(id).style.background = k === 3 && L > a && L < a + .8 ? "#0E5E31" : (k === 4 && id === "hv" ? "#0E5E31" : ""); });
+    $("hv").textContent = k === 4 && o > 0 ? "Vigência ▲" : "Vigência";
+  }
+  if (k === 5) isO = L >= .25;
+  $("outro").style.opacity = isO ? seg(L, .25, .55) : 0;
+  if (isO) { const o = L - .25; $("oLogo").style.transform = `scale(${.4 + .6 * back(seg(o, 0, .6))}) rotate(${(1 - eout(seg(o, 0, .6))) * -40}deg)`; [...$("oList").children].forEach((e, i) => { const q = back(seg(o, .3 + i * .15, .6 + i * .15)); e.style.opacity = clamp(q * 2); e.style.transform = `scale(${1.4 - .4 * clamp(q)})`; }); $("oCta").style.transform = `scale(${1 + .05 * Math.sin(Math.max(0, o - 1) * 6)})`; }
+  SC.forEach((id) => { const e = $(id); const kk = false; e.style.opacity = id === sc && !isO ? (kk ? Math.min(k === 3 ? seg(L, 0, .2) : 1, k === 4 ? 1 - seg(t, S[k].fim - .18, S[k].fim) : 1) : fade) : 0; if (id === sc) e.style.transform = id === "s3" ? "" : `scale(${1 + .02 * seg(L, 0, D)})`; });
+  TT.forEach((id) => { $(id).style.opacity = id === tt && !isO ? fade : 0; });
+  if (tt) { const p = back(seg(L, .05, .45)); $(tt).style.transform = `translateX(${(1 - p) * -50}px) scale(${1.12 - .12 * clamp(p)})`; $(tt).style.transformOrigin = "0 50%"; }
+  const idx = TT.indexOf(tt); document.querySelectorAll("#dots i").forEach((e, i) => e.className = idx >= 0 && i <= idx ? "on" : "");
+  $("dots").style.opacity = idx >= 0 && !isO ? 1 : 0;
+  $("brand").style.opacity = k === 0 || isO ? 0 : 1;
+  $("ilu").style.opacity = (k >= 2 && k <= 4) ? 1 : 0;
+  document.body.style.transform = `translateX(${sx}px)`; document.documentElement.style.background = k === 0 ? "#141312" : "#F6F2EF";
+  const G = TL.legendas.find((x) => t >= x.ini && t < x.fim); const lg = $("leg");
+  if (G && !isO) { lg.style.opacity = Math.min(seg(t, G.ini, G.ini + .12), 1 - seg(t, G.fim - .1, G.fim)); lg.firstChild.innerHTML = G.html; } else lg.style.opacity = 0;
+};
+</script></body></html>

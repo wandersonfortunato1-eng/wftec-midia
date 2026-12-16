@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+/*BASE*/
+.kin{position:absolute;inset:0;z-index:4;opacity:0}
+.hq{position:absolute;left:60px;right:60px;text-align:center;font-family:Archivo;font-style:italic;font-weight:900;color:#fff;letter-spacing:-3px;line-height:1.02;opacity:0}
+.fc{position:absolute;padding:14px 22px;border-radius:14px;background:#22201e;border:2px solid #3A3330;font:600 30px Mono;color:#9b918b;opacity:0}
+.fc.a{background:#16301f;border-color:#2c6b44;color:#7fd8a1}.fc.s{background:#3a1d1a;border-color:#7a2e25;color:#ff7a66}
+.app{position:relative;width:960px;padding:30px 30px}
+.fl{display:flex;align-items:center;gap:26px;padding:30px 30px;border:3px dashed #E2B9A6;border-radius:24px;background:#FFF8F4;margin-bottom:22px;opacity:0}
+.fl .ic{width:84px;height:100px;border-radius:14px;color:#fff;display:grid;place-items:center;font:700 24px Mono;flex:none}
+.fl b{font-size:38px}.fl small{display:block;font-size:26px;color:var(--muted);margin-top:4px}
+.fmt{display:flex;gap:14px;margin-top:10px}.fmt span{font:700 30px Plex;padding:14px 26px;border-radius:999px;background:var(--infos);color:var(--info);opacity:0}
+.sum{display:flex;gap:14px;margin-bottom:24px}
+.sum>div{flex:1;text-align:center;border-radius:22px;padding:22px 8px;background:#fff;border:2px solid var(--line);opacity:0}
+.sum>div .disp{font-size:84px;line-height:1}.sum>div small{display:block;font:600 26px Plex;color:var(--muted);margin-top:6px}
+.sum .a{border-color:#9ED3B2;background:#F2FAF5}.sum .a .disp{color:var(--ok)}
+.sum .s{border-color:#EBB3AA;background:#FFF5F3}.sum .s .disp{color:var(--bad)}
+.sum .f{border-color:#A9C6EA;background:#EEF4FC}.sum .f .disp{color:var(--info)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:30px 0;border-top:1px solid var(--line);opacity:0}
+.row:first-child{border-top:0}
+.row small{display:block;font:500 27px Mono;color:var(--muted);margin-top:10px}
+.tg2{display:inline-block;font:700 30px Plex;padding:10px 22px;border-radius:999px;white-space:nowrap;background:#F3EDE9;color:#4a4542}
+.tg2.a{background:var(--oks);color:#1E6B3E}.tg2.s{background:var(--bads);color:var(--bad)}.tg2.f{background:var(--infos);color:var(--info)}
+.row.hl{background:#FFF6F1}
+.tb{width:100%;border-collapse:collapse;font-size:28px}
+.tb th{font:600 20px Mono;letter-spacing:1.5px;color:var(--muted);text-align:left;padding:0 8px 14px}
+.tb td{padding:24px 8px;border-top:1px solid var(--line);white-space:nowrap}
+.tb td.n{font-family:Mono;text-align:right}.tb th.n{text-align:right}
+.tb tr{opacity:0}
+.up{color:var(--bad);font-weight:700}.dn{color:var(--ok);font-weight:700}
+.pc{width:620px;height:400px;margin:10px auto 0;border-radius:26px;background:#262626;padding:22px;position:relative;opacity:0}
+.pc .sc2{width:100%;height:100%;border-radius:14px;background:#F6F2EF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.pc .sc2 b{font:italic 900 64px Archivo;color:var(--ok)}
+.pc .ft{position:absolute;left:220px;right:220px;bottom:-40px;height:40px;background:#3a3a3a;border-radius:0 0 18px 18px}
+.ok2{display:flex;justify-content:center;gap:14px;margin-top:90px;flex-wrap:wrap}.ok2 span{font:700 34px Plex;padding:18px 30px;border-radius:999px;background:var(--oks);color:#1E6B3E;opacity:0}
+.fi{display:flex;justify-content:center;gap:34px;margin-top:40px}
+.fi>div{width:270px;text-align:center;opacity:0}
+.fi .ic{width:200px;height:240px;margin:0 auto;border-radius:22px;color:#fff;display:grid;place-items:center;font:700 52px Mono;box-shadow:0 20px 40px rgba(0,0,0,.18);position:relative}
+.fi .ic:after{content:"";position:absolute;right:0;top:0;width:60px;height:60px;background:rgba(255,255,255,.35);border-radius:0 22px 0 18px}
+.fi b{display:block;font-size:40px;margin-top:22px}.fi small{display:block;font:500 26px Mono;color:var(--muted);margin-top:6px}
+#lap{position:absolute;left:230px;top:180px;width:620px;opacity:0}
+#flyf{position:absolute;left:440px;top:-40px;width:200px;padding:16px;border-radius:14px;background:#C0392B;color:#fff;font:700 28px Mono;text-align:center;opacity:0;z-index:3}
+#cloud{position:absolute;left:770px;top:-30px;font-size:110px;opacity:0}
+#cloud i{position:absolute;left:-10px;right:-10px;top:58px;height:10px;background:var(--bad);border-radius:5px;transform:rotate(-30deg)}
+.tol{display:flex;align-items:center;gap:18px;font:600 30px Plex;margin-bottom:18px}
+.tol .sw{width:84px;height:46px;border-radius:999px;background:#ddd;position:relative}
+.tol .sw i{position:absolute;top:5px;left:5px;width:36px;height:36px;border-radius:50%;background:#fff}
+.tol b{font-family:Mono;color:var(--act)}
+
+.vf{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 26px}
+.vf span{font:700 32px Plex;padding:16px 28px;border-radius:999px;background:#fff;border:2px solid var(--line);color:#4a4542;opacity:0}
+.vf span.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.lbl{font:600 24px Mono;letter-spacing:2px;color:var(--muted);margin:30px 0 6px 6px;opacity:0}
+.tb td.nm{width:300px}
+.ex{display:flex;justify-content:center;gap:22px;margin-top:40px}
+.ex span{font:700 36px Plex;padding:22px 40px;border-radius:18px;color:#fff;opacity:0}
+.au{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:28px 6px;border-top:1px solid var(--line);opacity:0}
+.au:first-of-type{border-top:0}
+.au .mask{width:260px}
+.au small{display:block;font:500 26px Mono;color:var(--muted);margin-top:10px}
+.au.hl{background:#FFF5F3;border-radius:16px;padding-left:18px;padding-right:18px}
+.ah{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.ah b{font:italic 900 46px Archivo}
+.ah .cnt{margin-left:auto;font:700 28px Plex;padding:10px 20px;border-radius:999px;background:var(--bads);color:var(--bad);opacity:0}
+.gg{position:relative;height:480px;margin-top:10px}
+.gb{position:absolute;bottom:60px;width:250px;border-radius:22px 22px 0 0;background:#9ED3B2;display:flex;justify-content:center;padding-top:22px;font:700 40px Mono;color:#1b1b1b}
+.gl{position:absolute;bottom:0;width:250px;text-align:center;font:600 28px Mono;color:var(--muted)}
+.lim{position:absolute;left:0;right:0;border-top:6px dashed var(--ac);opacity:0}.lim span{position:absolute;left:0;bottom:12px;font:700 30px Plex;color:var(--act);background:#fff;padding-right:10px}
+.sfm{display:flex;justify-content:space-between;align-items:center;font:700 38px Plex;padding:28px 34px;border-radius:22px;border:2px solid #9ED3B2;background:#F2FAF5;margin-top:30px;opacity:0}
+.sfm.bad{background:#FFF5F3;border-color:#EBB3AA;color:var(--bad)}
+.src{font:500 23px Mono;color:var(--muted);margin-top:22px;text-align:center;opacity:0}
+</style></head><body>
+<div id="bgnum"></div>
+<div id="dark"></div>
+<div id="brand"><span id="mini"></span><span>WF<b>tec</b></span></div>
+<div id="dots"><i></i><i></i><i></i><i></i></div>
+<div class="kin" id="hook">
+  <div id="fcs"></div>
+  <div class="hq" id="hq1" style="top:470px;font-size:150px;text-shadow:0 0 40px #141312">O salário <span style="color:var(--ac)">subiu.</span></div>
+  <div class="hq" id="hq2" style="top:960px;font-size:118px;text-shadow:0 0 40px #141312,0 0 30px #141312">O <span style="color:var(--ac)">salário-família</span> devia continuar?</div>
+</div>
+<div id="ttl">
+  <div class="tt" id="t1"><div class="big">01</div><div class="k">SALÁRIO-FAMÍLIA</div><div class="n">Passou do limite, <em>perde.</em></div><div class="d">O limite é a remuneração do mês.</div></div>
+  <div class="tt" id="t2"><div class="big">02</div><div class="k">DOUBLE CHECK FOLHA</div><div class="n">Envie os <em>dois meses.</em></div><div class="d">O espelho do mês passado e o deste mês.</div></div>
+  <div class="tt" id="t3"><div class="big">03</div><div class="k">AUDITORIA DE FOLHA</div><div class="n">Salário-família <em>indevido.</em></div><div class="d">Aponta para você conferir.</div></div>
+  <div class="tt" id="t4"><div class="big">04</div><div class="k">FILTRO POR VERBA</div><div class="n">Funcionário por <em>funcionário.</em></div><div class="d">Mês passado, este mês e a diferença.</div></div>
+</div>
+<div id="stage">
+  <div class="sc" id="s0">
+    <div class="card app" id="app0" style="padding:34px 44px;margin-top:0;opacity:0">
+      <div style="font:700 34px Plex">Remuneração do funcionário</div>
+      <div class="gg"><div class="gb" id="g0" style="left:90px">1.920,00</div><div class="gb" id="g1" style="left:530px">2.140,00</div><div class="gl" style="left:90px">NOVEMBRO</div><div class="gl" style="left:530px">DEZEMBRO</div>
+      <div class="lim" id="lim" style="bottom:330px"><span>limite 2026: R$ 1.980,38</span></div></div>
+    </div>
+    <div class="sfm" id="sf"><span id="sft">Salário-família na folha</span><span id="sfv">67,54</span></div>
+    <div class="src" id="src">Portaria Interministerial MPS/MF nº 13/2026</div>
+  </div>
+  <div class="sc" id="s1">
+    <div class="fl" id="u0" style="margin-top:40px"><div class="ic" style="background:#C0392B">PDF</div><div><b>Espelho · mês passado</b><small>novembro</small></div></div>
+    <div class="fl" id="u1"><div class="ic" style="background:#1E8E4E">XLS</div><div><b>Espelho · este mês</b><small>dezembro</small></div></div>
+    <div class="fmt" style="justify-content:center;margin-top:30px"><span id="f0">PDF do SCI</span><span id="f1">Excel</span><span id="f2">CSV</span></div>
+  </div>
+  <div class="sc" id="s3">
+    <div class="card app" id="appA" style="padding:34px 34px;margin-top:10px;opacity:0">
+      <div class="ah"><b>Auditoria de folha</b><span class="cnt" id="cnt">2 para conferir</span></div>
+      <div style="font-size:28px;margin-bottom:14px;color:var(--muted)">dezembro · o que precisa de atenção</div>
+      <div class="au" id="a0"><div><span class="mask"></span><small>Salário-família · 67,54</small></div><span class="tg2 s" id="tg0">indevido</span></div>
+      <div class="au" id="a1"><div><span class="mask"></span><small>Salário-família · 135,08</small></div><span class="tg2 a">ok</span></div>
+      <div class="au" id="a2"><div><span class="mask"></span><small>Salário-família · 67,54</small></div><span class="tg2 s" id="tg2">indevido</span></div>
+      <div class="au" id="a3"><div><span class="mask"></span><small>Salário-família · 67,54</small></div><span class="tg2 a">ok</span></div>
+    </div>
+  </div>
+  <div class="sc" id="s2">
+    <div class="lbl" id="lb" style="margin-top:0">FILTRAR POR VERBA</div>
+    <div class="vf"><span id="b0" class="on">Todas</span><span id="b1">Salário</span><span id="b2">Salário-família</span><span id="b3">Hora extra 50%</span><span id="b4">INSS</span><span id="b5">FGTS</span></div>
+    <div class="card app" id="app3" style="padding:26px 30px;margin-top:0">
+      <div style="font:700 34px Plex;margin-bottom:18px">Salário-família · nov → dez</div>
+      <table class="tb"><tr style="opacity:1"><th>FUNCIONÁRIO</th><th class="n" id="n0">NOV</th><th class="n" id="n1">DEZ</th><th class="n" id="n2">DIF.</th></tr>
+      <tr id="h0"><td class="nm"><span class="mask" style="width:230px"></span></td><td class="n">67,54</td><td class="n">67,54</td><td class="n ">0,00</td></tr>
+      <tr id="h1"><td class="nm"><span class="mask" style="width:200px"></span></td><td class="n">135,08</td><td class="n">135,08</td><td class="n ">0,00</td></tr>
+      <tr id="h2"><td class="nm"><span class="mask" style="width:250px"></span></td><td class="n">0,00</td><td class="n">67,54</td><td class="n up">+67,54</td></tr>
+      <tr id="h3"><td class="nm"><span class="mask" style="width:210px"></span></td><td class="n">67,54</td><td class="n">0,00</td><td class="n dn">−67,54</td></tr>
+      <tr id="h4"><td class="nm"><span class="mask" style="width:240px"></span></td><td class="n">67,54</td><td class="n">67,54</td><td class="n ">0,00</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<div id="outro">
+  <div class="abs" id="oLogo" style="left:390px;top:280px;width:300px;height:300px"></div>
+  <div class="abs" id="oTxt" style="left:60px;right:60px;top:620px;text-align:center">
+    <div class="disp" style="font-size:150px">WF<em>tec</em></div>
+    <div style="font-size:38px;color:var(--muted);margin-top:10px">Double Check Folha · só para quem tem direito</div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:40px" id="oList"><span class="chip" style="font-size:26px;padding:10px 20px">Auditoria de folha</span><span class="chip ac" style="font-size:26px;padding:10px 20px">Salário-família indevido</span><span class="chip" style="font-size:26px;padding:10px 20px">Filtro por verba</span><span class="chip" style="font-size:26px;padding:10px 20px">Excel, CSV ou PDF</span></div>
+    <div style="margin-top:50px;display:inline-flex;align-items:center;gap:16px;background:var(--ac);color:#fff;font-size:44px;font-weight:700;padding:28px 44px;border-radius:24px;box-shadow:0 18px 40px rgba(241,90,37,.35)" id="oCta">Chama no WhatsApp (link na bio)</div>
+    <div class="mono" style="font-size:38px;color:var(--act);margin-top:30px">wftec.com.br</div>
+  </div>
+</div>
+<div class="ilu" id="ilu">exemplos ilustrativos</div>
+<div id="leg"><span></span></div>
+<div id="flash"></div>
+<script>
+
+const LOGO = `__LOGO__`;
+const TL = __TIMELINE__;
+const I = TL.ini, C = TL.cue || {};
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const eout = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const back = (x) => { x = clamp(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const sz = (w) => LOGO.replace("<svg ", `<svg style="width:${w}px;height:${w}px" `);
+$("mini").innerHTML = sz(52); $("oLogo").innerHTML = sz(300);
+const pop = (id, t, a, dy = 40) => { const q = back(seg(t, a, a + .4)); const e = $(id); e.style.opacity = clamp(q * 1.6); e.style.transform = `translateY(${(1 - clamp(q)) * dy}px) scale(${.94 + .06 * clamp(q)})`; return q; };
+const slam = (id, t, a, s0 = 1.8) => { const q = back(seg(t, a, a + .3)); const e = $(id); e.style.opacity = clamp(q * 2.5); e.style.transform = `scale(${s0 - (s0 - 1) * clamp(q)})`; return q; };
+const shake = (t, a) => { const d = t - a; return d > 0 && d < .25 ? Math.sin(d * 90) * 12 * (1 - d / .25) : 0; };
+const cu = (k, d) => (C[k] !== undefined ? C[k] : d);
+{ const W = ["INSS", "FGTS", "verba", "líquido", "folha", "SCI", "hora extra", "noturno", "CSV"]; let s = ""; for (let r = 0; r < 60; r++) { let l = ""; for (let c = 0; c < 9; c++) l += (((r * 7 + c * 13) % 5 === 0) ? W[(r + c) % W.length] : String((r * 9301 + c * 49297) % 99999).padStart(5, "0")) + "   "; s += l + "\n"; } $("bgnum").textContent = s; }
+const NF = 12;
+const VV = [["s", "sal.-família 67,54"], ["", "limite?"], ["a", "salário +220,00"]];
+$("fcs").innerHTML = Array.from({ length: NF }, (_, i) => `<div class="fc ${VV[i % 3][0]}" id="m${i}" style="left:${30 + (i * 317) % 700}px;top:${110 + (i * 461) % 1550}px">${VV[i % 3][1]}</div>`).join("");
+const SC = ["s0", "s1", "s2", "s3"], TT = ["t1", "t2", "t3", "t4"];
+window.render = function (t) {
+  const S = TL.seg; let k = 0; for (let i = 0; i < S.length; i++) if (t >= S[i].ini) k = i;
+  const L = t - S[k].ini, D = S[k].fim - S[k].ini;
+  const fade = Math.min(seg(L, 0, .2), 1 - seg(t, S[k].fim - .18, S[k].fim));
+  let fl = 0; for (let i = 1; i < S.length; i++) { const d = t - S[i].ini; if (d >= 0 && d < .22) fl = Math.max(fl, 1 - d / .22); } $("flash").style.opacity = fl * .85;
+  $("bgnum").style.transform = `translateY(${-(t * 22) % 400}px)`;
+  let sx = 0, sc = null, tt = null, isO = false;
+  if (k === 0) {
+    $("hook").style.opacity = 1 - seg(L, D - .2, D);
+    for (let i = 0; i < NF; i++) { const a = .05 + i * .1; const q = back(seg(L, a, a + .3)); const e = $("m" + i); e.style.opacity = clamp(q * 2) * .35; e.style.transform = `scale(${.7 + .3 * clamp(q)}) rotate(${((i % 5) - 2) * 4}deg) translateY(${-L * 16}px)`; }
+    $("hq1").style.opacity = 1; $("hq1").style.transform = `scale(${1.06 - .06 * eout(seg(L, 0, .35))})`;
+    slam("hq2", L, I + cu("quem", 1.6), 1.7); sx += shake(L, I + cu("quem", 1.6) + .2);
+  } else $("hook").style.opacity = 0;
+  $("dark").style.opacity = k === 0 ? 1 : 0;
+  if (k === 1) { sc = "s0"; tt = "t1"; pop("app0", L, .05, 40);
+    const li = I + cu("limite", 1.2), pa = I + cu("passou", 2.8), nd = I + cu("perde", 4);
+    $("g0").style.height = (300 * eout(seg(L, .2, .7)) * .86) + "px"; $("g1").style.height = (258 + 130 * eout(seg(L, pa, pa + .6))) * eout(seg(L, .35, .85)) + "px";
+    $("g1").style.background = L > pa + .4 ? "#EBA398" : "#9ED3B2"; $("g1").style.color = L > pa + .4 ? "#8f2418" : ""; $("g1").textContent = L > pa ? "2.140,00" : "1.920,00"; $("g1").style.paddingTop = "14px";
+    $("lim").style.opacity = seg(L, li, li + .3); $("lim").style.transform = `scaleX(${eout(seg(L, li, li + .5))})`; $("lim").style.transformOrigin = "0 50%";
+    pop("sf", L, .5, 30); pop("src", L, li + .3, 10); sx += shake(L, nd + .05) * .5;
+    $("sf").className = L > nd ? "sfm bad" : "sfm"; $("sft").textContent = L > nd ? "Salário-família: sem direito" : "Salário-família na folha"; $("sfv").style.textDecoration = L > nd ? "line-through" : ""; }
+  if (k === 2) { sc = "s1"; tt = "t2";
+    pop("u0", L, I + cu("passado", 2.0), 60); pop("u1", L, I + cu("deste", 2.8), 60);
+    const fm = I + cu("pdf", 3.8); pop("f0", L, fm, 20); pop("f1", L, fm + .9, 20); pop("f2", L, fm + 1.4, 20);
+  }
+  if (k === 3) { sc = "s3"; tt = "t3"; pop("appA", L, .1, 40);
+    for (let i = 0; i < 4; i++) { const a = .3 + i * .18; $("a" + i).style.opacity = seg(L, a, a + .3); }
+    [["a0", "tg0", 0], ["a2", "tg2", .35]].forEach(([r, g, d]) => { const h = I + cu("sf", 2.2) + d; $(r).className = L > h ? "au hl" : "au"; $(r).style.transform = `scale(${1 + .05 * Math.sin(seg(L, h, h + .6) * Math.PI)})`; $(g).style.opacity = L > h - .1 ? 1 : 0; $(g).style.transform = `scale(${1 + .2 * Math.sin(seg(L, h, h + .5) * Math.PI)})`; });
+    pop("cnt", L, I + cu("conferir", 3.6), 10); }
+  if (k === 4) { sc = "s2"; tt = "t4";
+    pop("lb", L, .05, 10); for (let i = 0; i < 6; i++) pop("b" + i, L, .1 + i * .06, 15);
+    const va = I + cu("verba", .9), on = L > va; $("b0").className = on ? "" : "on"; $("b2").className = on ? "on" : "";
+    $("b2").style.transform = `scale(${1 + .15 * Math.sin(seg(L, va - .1, va + .4) * Math.PI)})`; pop("app3", L, va + .2, 40);
+    for (let i = 0; i < 5; i++) { const a = I + cu("func", 2.4) + i * .18; $("h" + i).style.opacity = seg(L, a, a + .3); }
+    [["n0", "passado"], ["n1", "este"], ["n2", "dif"]].forEach(([id, c], i) => { $(id).style.color = L > I + cu(c, 4 + i * .7) ? "var(--act)" : ""; });
+    const dh = I + cu("dif", 5.5); ["h2", "h3"].forEach((r) => { $(r).style.background = L > dh ? "#FFF6F1" : ""; }); }
+  if (k === 5) isO = L >= .05;
+  $("outro").style.opacity = isO ? seg(L, .05, .3) : 0;
+  if (isO) { const o = L - .05; $("oLogo").style.transform = `scale(${.4 + .6 * back(seg(o, 0, .6))}) rotate(${(1 - eout(seg(o, 0, .6))) * -40}deg)`; [...$("oList").children].forEach((e, i) => { const q = back(seg(o, .3 + i * .15, .6 + i * .15)); e.style.opacity = clamp(q * 2); e.style.transform = `scale(${1.4 - .4 * clamp(q)})`; }); $("oCta").style.transform = `scale(${1 + .05 * Math.sin(Math.max(0, o - 1) * 6)})`; }
+  SC.forEach((id) => { const e = $(id); e.style.opacity = id === sc && !isO ? fade : 0; if (id === sc) e.style.transform = `scale(${1 + .02 * seg(L, 0, D)})`; });
+  TT.forEach((id) => { $(id).style.opacity = id === tt && !isO ? fade : 0; });
+  if (tt) { const p = back(seg(L, .05, .45)); $(tt).style.transform = `translateX(${(1 - p) * -50}px) scale(${1.12 - .12 * clamp(p)})`; $(tt).style.transformOrigin = "0 50%"; }
+  const idx = TT.indexOf(tt); document.querySelectorAll("#dots i").forEach((e, i) => e.className = idx >= 0 && i <= idx ? "on" : "");
+  $("dots").style.opacity = idx >= 0 && !isO ? 1 : 0;
+  $("brand").style.opacity = k === 0 || isO ? 0 : 1;
+  $("ilu").style.opacity = (k >= 1 && k <= 4) ? 1 : 0;
+  document.body.style.transform = `translateX(${sx}px)`; document.documentElement.style.background = k === 0 ? "#141312" : "#F6F2EF";
+  const G = TL.legendas.find((x) => t >= x.ini && t < x.fim); const lg = $("leg");
+  if (G && !isO) { lg.style.opacity = Math.min(seg(t, G.ini, G.ini + .12), 1 - seg(t, G.fim - .1, G.fim)); lg.firstChild.innerHTML = G.html; } else lg.style.opacity = 0;
+};
+</script></body></html>
