@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+/*BASE*/
+:root{--bg:#07070A;--neo:#FF6A33;--tx:#F2EDEA;--mu:#9A928E;--gl:rgba(241,90,37,.45);--cy:#45D4FF;--ye:#FFC24A;--gr:#3FE08A}
+html,body{background:var(--bg)!important;color:var(--tx)}
+#bgnum{color:rgba(241,90,37,.045)}
+#grid{position:absolute;left:-540px;right:-540px;bottom:-200px;height:900px;z-index:1;transform:perspective(700px) rotateX(64deg);transform-origin:50% 100%;
+ background-image:linear-gradient(rgba(241,90,37,.55) 2px,transparent 2px),linear-gradient(90deg,rgba(241,90,37,.55) 2px,transparent 2px);background-size:90px 90px;
+ -webkit-mask-image:linear-gradient(to top,#000 10%,transparent 85%);mask-image:linear-gradient(to top,#000 10%,transparent 85%)}
+#glow{position:absolute;left:0;right:0;bottom:0;height:700px;z-index:1;background:radial-gradient(ellipse at 50% 100%,rgba(241,90,37,.28),transparent 65%)}
+#scan{position:absolute;left:0;right:0;height:3px;z-index:7;background:linear-gradient(90deg,transparent,rgba(255,106,51,.9),transparent);box-shadow:0 0 22px 6px rgba(255,106,51,.35)}
+#lines{position:absolute;inset:0;z-index:7;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 5px)}
+.hc{position:absolute;width:70px;height:70px;border:4px solid var(--ac);z-index:6;opacity:.8;filter:drop-shadow(0 0 8px rgba(241,90,37,.8))}
+#c1{left:28px;top:28px;border-right:0;border-bottom:0}#c2{right:28px;top:28px;border-left:0;border-bottom:0}
+#c3{left:28px;bottom:28px;border-right:0;border-top:0}#c4{right:28px;bottom:28px;border-left:0;border-top:0}
+#hud{position:absolute;left:110px;top:44px;font:600 22px Mono;letter-spacing:3px;color:var(--neo);z-index:6}
+#hud b{display:inline-block;width:14px;height:14px;border-radius:50%;background:#ff3b3b;margin-right:10px;box-shadow:0 0 12px #ff3b3b}
+#brand{color:#fff}#dots i{background:rgba(255,255,255,.15)}#dots i.on{background:var(--ac);box-shadow:0 0 12px var(--ac)}
+.tt .k{color:var(--neo)}.tt .n{color:#fff;text-shadow:0 0 30px rgba(241,90,37,.25)}.tt .d{color:var(--mu)}.tt .big{color:rgba(241,90,37,.16)}
+.gls{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:2px solid var(--gl);border-radius:26px;box-shadow:0 0 50px rgba(241,90,37,.16),inset 0 0 40px rgba(241,90,37,.05)}
+.mask{background:rgba(255,255,255,.16)}
+.neo{color:var(--neo);text-shadow:0 0 18px rgba(255,106,51,.75),0 0 50px rgba(255,106,51,.35)}
+.tg{display:inline-flex;align-items:center;gap:8px;font:700 24px Plex;padding:9px 18px;border-radius:999px;white-space:nowrap;border:2px solid}
+.tg.ok{color:var(--gr);border-color:rgba(63,224,138,.6);background:rgba(63,224,138,.1)}
+.tg.nv{color:#fff;border-color:var(--ac);background:var(--ac);box-shadow:0 0 20px rgba(241,90,37,.6)}
+.tg.ye{color:var(--ye);border-color:rgba(255,194,74,.6);background:rgba(255,194,74,.1)}
+.tg.cy{color:var(--cy);border-color:rgba(69,212,255,.6);background:rgba(69,212,255,.1)}
+#leg span{background:rgba(7,7,10,.88);border:2px solid rgba(241,90,37,.55);box-shadow:0 0 24px rgba(241,90,37,.25)}
+.ilu{color:#6f6864}
+
+#hook{position:absolute;inset:0;z-index:4;opacity:0}
+.doc{position:absolute;width:230px;padding:16px 18px;border-radius:14px;border:2px solid;font:600 18px Mono;background:rgba(12,12,16,.9)}
+.doc i{display:block;height:12px;border-radius:6px;background:rgba(255,255,255,.18);margin-top:12px}
+.d0{border-color:rgba(255,255,255,.6);color:#fff}.d1{border-color:rgba(63,224,138,.7);color:var(--gr)}.d2{border-color:rgba(255,194,74,.7);color:var(--ye)}.d3{border-color:rgba(69,212,255,.7);color:var(--cy)}
+#ring{position:absolute;left:140px;top:170px;width:800px;height:800px}
+#lupa{position:absolute;left:390px;top:420px;width:300px;height:300px}
+#hq{position:absolute;left:50px;right:50px;top:1010px;text-align:center;font:italic 900 118px/1.02 Archivo;letter-spacing:-3px;color:#fff}
+.bar{display:flex;align-items:center;gap:18px;height:96px;border-radius:20px;border:2px solid var(--gl);background:rgba(255,255,255,.06);padding:0 28px;font:600 34px Plex}
+.f{border:2px solid rgba(255,255,255,.16);border-radius:18px;padding:18px 24px;background:rgba(255,255,255,.04)}
+.f small{display:block;font:600 22px Mono;letter-spacing:2px;color:var(--mu)}
+.f b{display:block;font:700 40px Plex;margin-top:8px;height:50px;white-space:nowrap}
+.f.on{border-color:var(--ac);box-shadow:0 0 34px rgba(241,90,37,.45);background:rgba(241,90,37,.12)}
+.go{text-align:center;font:700 38px Plex;padding:26px;border-radius:18px;background:var(--ac);color:#fff;box-shadow:0 0 40px rgba(241,90,37,.6)}
+.cd{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:24px 28px;border-radius:20px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);opacity:0}
+.cd b{display:block;font:700 34px Plex}.cd small{display:block;font:500 25px Mono;color:var(--mu);margin-top:8px}
+.cd.ac{border-color:rgba(63,224,138,.6);background:rgba(63,224,138,.07)}.cd.ad{border-color:rgba(255,194,74,.6);background:rgba(255,194,74,.07)}.cd.ci{border-color:rgba(69,212,255,.6);background:rgba(69,212,255,.07)}
+.sw{position:relative;display:flex;border:2px solid rgba(255,255,255,.14);border-radius:999px;padding:6px;margin-bottom:26px}
+.sw span{position:relative;z-index:2;flex:1;text-align:center;font:700 36px Plex;padding:22px 0;color:var(--mu)}.sw span.on{color:#fff}
+#knob{position:absolute;z-index:1;top:6px;bottom:6px;width:calc(50% - 6px);border-radius:999px;background:var(--ac);box-shadow:0 0 30px rgba(241,90,37,.7)}
+#win{position:absolute;left:0;top:30px;width:960px;padding:34px}
+#nova{position:absolute;right:-6px;top:-30px;font:italic 900 78px Archivo;padding:12px 34px 18px;border-radius:20px;background:var(--ac);color:#fff;box-shadow:0 0 70px rgba(241,90,37,.9)}
+.nd{position:absolute;width:290px;height:290px;border-radius:50%;display:grid;place-items:center;text-align:center;border:4px solid var(--ac);background:rgba(241,90,37,.1);box-shadow:0 0 60px rgba(241,90,37,.45),inset 0 0 40px rgba(241,90,37,.2);top:20px}
+.nd b{font:italic 900 50px Archivo;letter-spacing:-1px}.nd small{display:block;font:600 21px Mono;color:var(--mu);margin-top:8px;letter-spacing:1px}
+.pk{position:absolute;width:44px;height:56px;border-radius:8px;background:#fff;box-shadow:0 0 26px rgba(255,255,255,.8);top:137px;opacity:0}
+#toast{position:absolute;left:0;right:0;top:370px;text-align:center}
+#big{position:absolute;left:0;right:0;top:150px;text-align:center;font:italic 900 300px/1 Archivo;letter-spacing:-8px;color:#fff;text-shadow:0 0 60px rgba(241,90,37,.8);opacity:0}
+#bigS{position:absolute;left:0;right:0;top:470px;text-align:center;font:700 44px Plex;opacity:0}
+#net{position:absolute;left:0;top:-20px;width:960px;height:900px}
+#sts{position:absolute;left:0;right:0;top:590px;display:flex;justify-content:center;gap:20px}
+#sts div{width:250px;text-align:center;padding:24px 10px;opacity:0}#sts b{display:block;font:italic 900 88px/1 Archivo;color:var(--neo)}#sts small{font:600 30px Mono;color:#fff}
+#pdf{position:absolute;left:350px;top:60px;width:260px;height:330px;border-radius:24px;background:linear-gradient(160deg,#F15A25,#B83A16);display:grid;place-items:center;font:italic 900 84px Archivo;color:#fff;box-shadow:0 0 70px rgba(241,90,37,.7)}
+.sl{position:absolute;left:0;width:960px;height:250px;padding:34px 40px;opacity:0;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#1a1513,#0d0c0f)}
+.sl .a{font:600 24px Mono;letter-spacing:3px;color:var(--neo)}.sl .b{font:italic 900 84px/1 Archivo;letter-spacing:-2px;margin-top:14px;color:#fff}
+.sl .g{width:240px;height:100px;align-self:flex-end;display:flex;align-items:flex-end;gap:14px}.sl .g i{flex:1;border-radius:8px 8px 0 0;background:var(--ac);box-shadow:0 0 20px rgba(241,90,37,.6)}
+#outro{z-index:5}
+.px{position:absolute;left:40px;right:40px;text-align:center;font:italic 900 150px/1 Archivo;letter-spacing:-4px;color:#fff;opacity:0}
+#x1{color:#FF6A33}
+</style></head><body>
+<div id="bgnum"></div><div id="glow"></div><div id="grid"></div>
+<div class="hc" id="c1"></div><div class="hc" id="c2"></div><div class="hc" id="c3"></div><div class="hc" id="c4"></div>
+<div id="hud"><b></b>BUSCA DE CONVENÇÕES · AO VIVO</div>
+<div id="brand"><span id="mini"></span><span>WF<b>tec</b></span></div>
+<div id="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div id="hook">
+  <svg id="ring" viewBox="0 0 800 800"><g fill="none" stroke="#F15A25"><circle cx="400" cy="400" r="380" stroke-width="3" stroke-dasharray="6 18" opacity=".7" id="r1"/><circle cx="400" cy="400" r="310" stroke-width="12" stroke-dasharray="180 60" opacity=".6" id="r2"/><circle cx="400" cy="400" r="240" stroke-width="2" opacity=".4"/></g></svg>
+  <div id="docs"></div>
+  <svg id="lupa" viewBox="0 0 300 300" style="filter:drop-shadow(0 0 30px rgba(241,90,37,.9))"><circle cx="130" cy="130" r="92" fill="rgba(7,7,10,.75)" stroke="#fff" stroke-width="20"/><path d="M200 200 L272 272" stroke="#F15A25" stroke-width="34" stroke-linecap="round"/><path d="M98 108h64M98 136h64M98 164h40" stroke="#FF6A33" stroke-width="13" stroke-linecap="round"/></svg>
+  <div id="hq">E se a convenção do seu cliente aparecesse <span class="neo" id="hs" style="display:inline-block">em segundos?</span></div>
+</div>
+<div id="ttl">
+  <div class="tt" id="t0"><div class="big">01</div><div class="k">FERRAMENTA DE SINDICATOS</div><div class="n">A nova <em>Busca de Convenções.</em></div></div>
+  <div class="tt" id="t1"><div class="big">02</div><div class="k">NOVIDADE 1</div><div class="n">Município <em>e segmento.</em></div><div class="d">Direto no que interessa ao cliente.</div></div>
+  <div class="tt" id="t2"><div class="big">03</div><div class="k">NOVIDADE 2</div><div class="n">Mediador <em>ao vivo.</em></div><div class="d">Conferido enquanto você busca.</div></div>
+  <div class="tt" id="t3"><div class="big">04</div><div class="k">VARREDURA DIÁRIA</div><div class="n">O Brasil <em>no radar.</em></div><div class="d">Mediador e mais de 6 mil sites.</div></div>
+  <div class="tt" id="t4"><div class="big">05</div><div class="k">MINHAS EMPRESAS</div><div class="n">Só os seus <em>clientes.</em></div><div class="d">Um clique.</div></div>
+  <div class="tt" id="t5"><div class="big">06</div><div class="k">APRESENTAÇÃO PRONTA</div><div class="n">Da convenção <em>ao slide.</em></div><div class="d">Cada item com a cláusula de origem.</div></div>
+</div>
+<div id="stage">
+  <div class="sc" id="s0"><div class="gls" id="win">
+      <div class="bar"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="18" cy="18" r="13" fill="none" stroke="#FF6A33" stroke-width="5"/><path d="M28 28l12 12" stroke="#FF6A33" stroke-width="6" stroke-linecap="round"/></svg><span id="ty"></span></div>
+      <div style="display:flex;gap:14px;margin:26px 0;flex-wrap:wrap"><span class="tg" style="color:#fff;border-color:#aaa">Convenção</span><span class="tg ok">Acordo</span><span class="tg ye">Aditivo</span><span class="tg cy">Circular</span></div>
+      <div class="cd" id="w0"><div><b>Convenção coletiva</b><small>vigente</small></div><span class="tg nv">Nova</span></div>
+      <div class="cd ac" id="w1" style="margin-top:18px"><div><b>Acordo coletivo</b><small>vigente</small></div></div>
+      <div class="cd ad" id="w2" style="margin-top:18px"><div><b>Termo aditivo</b><small>vigente</small></div><span class="tg nv">Nova</span></div>
+      <div id="nova">NOVA</div></div></div>
+  <div class="sc" id="s1">
+    <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:20px"><div class="f" id="f0"><small>ESTADO</small><b>RN</b></div><div class="f" id="f1"><small>MUNICÍPIO</small><b id="v1"></b></div><div class="f" id="f2" style="grid-column:1/3"><small>SEGMENTO</small><b id="v2"></b></div></div>
+    <div class="go" id="go" style="margin-top:22px">Aplicar Filtros</div>
+    <div id="res" style="margin-top:28px">
+    <div class="cd" id="c0x"><div><b>Convenção coletiva</b><small>Comércio · Natal/RN</small></div><span class="tg ok">Vigente</span></div>
+    <div class="cd" id="c1x" style="margin-top:16px"><div><b>Convenção coletiva</b><small>Comércio · Natal/RN</small></div><span class="tg ok">Vigente</span></div>
+    <div class="cd" id="c2x" style="margin-top:16px"><div><b>Convenção coletiva</b><small>Comércio · Natal/RN</small></div><span class="tg nv">Nova</span></div></div></div>
+  <div class="sc" id="s2">
+    <svg viewBox="0 0 960 330" style="position:absolute;left:0;top:0;width:960px;height:330px"><path id="wire" d="M300 165H660" stroke="#F15A25" stroke-width="6" stroke-dasharray="16 14"/></svg>
+    <div class="pk" id="p0"></div><div class="pk" id="p1"></div><div class="pk" id="p2"></div>
+    <div class="nd" style="left:0"><div><b>Mediador</b><small>MINISTÉRIO<br>DO TRABALHO</small></div></div><div class="nd" id="ndw" style="left:670px"><div><b style="font-size:66px">WF<em class="neo">tec</em></b><small>SUA BUSCA</small></div></div>
+    <div id="toast"><span class="tg ok" style="font-size:36px;padding:20px 34px" id="tst">● Mediador conferido agora</span></div>
+    <div style="position:absolute;left:0;right:0;top:490px"><div class="cd" id="m0x"><div><b>Convenção coletiva</b><small>acabou de chegar</small></div><span class="tg nv">Nova</span></div><div class="cd ad" id="m1x" style="margin-top:18px"><div><b>Termo aditivo</b><small>acabou de chegar</small></div><span class="tg nv">Nova</span></div><div class="cd ac" id="m2x" style="margin-top:18px"><div><b>Acordo coletivo</b><small>acabou de chegar</small></div><span class="tg nv">Nova</span></div></div></div>
+  <div class="sc" id="s3"><svg id="net" viewBox="0 0 960 900"></svg><div id="big">0</div><div id="bigS"></div><div id="sts"><div class="gls"><b>115</b><small>MG</small></div><div class="gls"><b>60</b><small>SP</small></div><div class="gls"><b>47</b><small>SC</small></div></div></div>
+  <div class="sc" id="s4"><div class="sw"><div id="knob"></div><span id="k0">Todo o Brasil</span><span id="k1">Minhas empresas</span></div><div id="lst"></div></div>
+  <div class="sc" id="s5"><div id="pdf">CCT</div>
+    <div class="gls sl" id="l0"><div><div class="a">CONVENÇÃO COLETIVA</div><div class="b">Reajuste</div></div><div class="g"><i style="height:40%"></i><i style="height:65%"></i><i style="height:100%"></i></div><span class="tg cy" style="position:absolute;right:40px;top:26px">cláusula de origem</span></div>
+    <div class="gls sl" id="l1"><div><div class="a">CONVENÇÃO COLETIVA</div><div class="b">Piso</div></div><div class="g"><i style="height:70%"></i><i style="height:50%"></i><i style="height:90%"></i></div><span class="tg cy" style="position:absolute;right:40px;top:26px">cláusula de origem</span></div>
+    <div class="gls sl" id="l2"><div><div class="a">CONVENÇÃO COLETIVA</div><div class="b">Jornada</div></div><div class="g"><i style="height:100%"></i><i style="height:80%"></i><i style="height:60%"></i></div><span class="tg cy" style="position:absolute;right:40px;top:26px">cláusula de origem</span></div></div>
+</div>
+<div class="px" id="x0" style="top:600px">Pare de procurar.</div><div class="px neo" id="x1" style="top:960px">Comece a encontrar.</div>
+<div id="outro">
+  <svg class="abs" id="oRing" style="left:240px;top:200px;width:600px;height:600px" viewBox="0 0 800 800"><g fill="none" stroke="#F15A25"><circle cx="400" cy="400" r="380" stroke-width="3" stroke-dasharray="6 18" opacity=".7"/><circle cx="400" cy="400" r="330" stroke-width="10" stroke-dasharray="180 60" opacity=".5"/></g></svg>
+  <div class="abs" id="oLogo" style="left:390px;top:350px;width:300px;height:300px"></div>
+  <div class="abs" style="left:60px;right:60px;top:850px;text-align:center">
+    <div class="disp" style="font-size:150px;color:#fff">WF<em class="neo">tec</em></div>
+    <div style="font-size:42px;color:#d8d0cb;margin-top:14px">A nova Busca de Convenções</div>
+    <div style="margin-top:54px;display:inline-block;background:var(--ac);color:#fff;font-size:54px;font-weight:700;line-height:1.15;padding:34px 56px;border-radius:26px;box-shadow:0 0 60px rgba(241,90,37,.7)" id="oCta">Peça sua demonstração<div style="font-size:36px;font-weight:600;margin-top:8px">WhatsApp no link da bio</div></div>
+    <div class="mono" style="font-size:38px;color:var(--neo);margin-top:40px">wftec.com.br</div>
+  </div></div>
+<div class="ilu" id="ilu">exemplos ilustrativos</div>
+<div id="leg"><span></span></div><div id="lines"></div><div id="scan"></div><div id="flash"></div>
+<script>
+const LOGO = `__LOGO__`;
+const TL = __TIMELINE__;
+const I = TL.ini, C = TL.cue || {};
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const eout = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const back = (x) => { x = clamp(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const sz = (w) => LOGO.replace("<svg ", `<svg style="width:${w}px;height:${w}px;filter:drop-shadow(0 0 30px rgba(241,90,37,.7))" `);
+$("mini").innerHTML = sz(52); $("oLogo").innerHTML = sz(300);
+const pop = (id, t, a, dy = 40) => { const q = back(seg(t, a, a + .4)); const e = $(id); e.style.opacity = clamp(q * 1.6); e.style.transform = `translateY(${(1 - clamp(q)) * dy}px) scale(${.94 + .06 * clamp(q)})`; return q; };
+const slam = (id, t, a, s0 = 1.6) => { const q = back(seg(t, a, a + .3)); const e = $(id); e.style.opacity = clamp(q * 2.5); e.style.transform = `scale(${s0 - (s0 - 1) * clamp(q)})`; return q; };
+const shake = (t, a) => { const d = t - a; return d > 0 && d < .25 ? Math.sin(d * 90) * 12 * (1 - d / .25) : 0; };
+const cu = (k, d) => (C[k] !== undefined ? C[k] : d);
+{ const W = ["CNAE", "CNPJ", "CNES", "MTE", "BASE", "MUNICÍPIO", "SINDICATO", "RN", "CCT"]; let s = ""; for (let r = 0; r < 60; r++) { let l = ""; for (let c = 0; c < 9; c++) l += (((r * 7 + c * 13) % 4 === 0) ? W[(r + c) % W.length] : (((r * 9301 + c * 49297) % 65535).toString(16).toUpperCase().padStart(4, "0"))) + "   "; s += l + "\n"; } $("bgnum").textContent = s; }
+
+const SC = ["s0","s1","s2","s3","s4","s5"], TT = ["t0","t1","t2","t3","t4","t5"];
+const rnd = (i) => { const x = Math.sin(i * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
+const TP = [["d0","CONVENÇÃO"],["d1","ACORDO"],["d2","ADITIVO"],["d3","CIRCULAR"]];
+$("docs").innerHTML = Array.from({length:18},(_,i)=>`<div class="doc ${TP[i%4][0]}" id="h${i}">${TP[i%4][1]}<i></i><i style="width:${50+i*13%40}%"></i></div>`).join("");
+const ND = Array.from({length:170},(_,i)=>{ const a=i*2.39996, r=Math.sqrt((i+.5)/170); return [480+r*455*Math.cos(a), 440+r*425*Math.sin(a), r]; });
+$("net").innerHTML = ND.map((p,i)=>(i>8?`<path d="M${p[0]} ${p[1]}L${ND[i-8][0]} ${ND[i-8][1]}" stroke="#F15A25" stroke-width="1.5" opacity=".22"/>`:"")).join("") + ND.map((p,i)=>`<circle id="n${i}" cx="${p[0]}" cy="${p[1]}" r="7" fill="#5b4a43"/>`).join("") + '<circle id="wave" cx="480" cy="440" r="10" fill="none" stroke="#FF6A33" stroke-width="5"/>';
+const DL = [["","Convenção coletiva","Indústria · SP",0],["ad","Termo aditivo","Comércio · RN",1],["ac","Acordo coletivo","Transportes · MG",0],["ci","Circular do sindicato","Hotéis · RN",1],["","Convenção coletiva","Condomínios · RN",1]];
+$("lst").innerHTML = DL.map((d,i)=>`<div class="cd ${d[0]}" id="e${i}" style="position:absolute;left:0;right:0;height:124px"><div><b>${d[1]}</b><small>${d[2]}</small></div><span class="tg nv" id="g${i}">${d[3]?"Seu cliente":"Nova"}</span></div>`).join("");
+const type = (s, L, a, v = 22) => s.slice(0, Math.max(0, Math.floor((L - a) * v)));
+const bump = (L, a, d = .4) => Math.sin(seg(L, a, a + d) * Math.PI);
+window.render = function (t) {
+  const S = TL.seg; let k = 0; for (let i = 0; i < S.length; i++) if (t >= S[i].ini) k = i;
+  const L = t - S[k].ini, D = S[k].fim - S[k].ini;
+  const fade = Math.min(seg(L, 0, .15), 1 - seg(t, S[k].fim - .14, S[k].fim));
+  let fl = 0; for (let i = 1; i < S.length; i++) { const d = t - S[i].ini; if (d >= 0 && d < .25) fl = Math.max(fl, 1 - d / .25); } $("flash").style.opacity = fl * .35; $("flash").style.background = "#FF6A33";
+  $("bgnum").style.transform = `translateY(${-(t * 30) % 400}px)`;
+  $("grid").style.backgroundPosition = `0 ${(t * 160) % 90}px`;
+  $("scan").style.top = ((t * 620) % 2100 - 90) + "px";
+  $("hud").style.opacity = .55 + .45 * Math.abs(Math.sin(t * 2.2));
+  let sx = 0, sc = null, tt = null, isO = false;
+  $("hook").style.opacity = k === 0 ? 1 - seg(L, D - .15, D) : 0;
+  if (k === 0) {
+    $("r1").setAttribute("transform", `rotate(${L * 50} 400 400)`); $("r2").setAttribute("transform", `rotate(${-L * 110} 400 400)`);
+    for (let i = 0; i < 18; i++) { const q = ((L * .42 + i / 18) % 1), a = i * 2.39996 + q * 1.1, r = 900 * (1 - q * q * .3 - q * .7); const e = $("h" + i); e.style.left = (540 - 115 + r * Math.cos(a)) + "px"; e.style.top = (570 - 50 + r * .95 * Math.sin(a)) + "px"; e.style.transform = `scale(${1.05 - q * .95}) rotate(${(1 - q) * 18 * Math.sin(i)}deg)`; e.style.opacity = Math.min(seg(q, 0, .12), 1 - seg(q, .88, 1)) * (1 - seg(parseFloat(e.style.top), 830, 930)); }
+    $("lupa").style.transform = `scale(${1 + .06 * Math.sin(L * 5)}) rotate(${Math.sin(L * 2.4) * 6}deg)`;
+    $("hq").style.transform = `scale(${1.1 - .1 * eout(seg(L, 0, .35))})`;
+    const s = I + cu("seg", 2.4); $("hs").style.transform = `scale(${1 + .14 * bump(L, s)})`; sx += shake(L, s);
+  }
+  if (k === 1) { sc = "s0"; tt = "t0";
+    const q = eout(seg(L, 0, .7)); $("win").style.transform = `perspective(1400px) rotateX(${(1 - q) * 55}deg) rotateY(${Math.sin(L * 1.1) * 5}deg) translateY(${(1 - q) * 260}px)`;
+    $("ty").textContent = type("Buscar convenção…", L, .4, 14) + (Math.floor(L * 3) % 2 ? "|" : "");
+    ["w0","w1","w2"].forEach((id, i) => pop(id, L, .7 + i * .22, 50));
+    const n = I + cu("nova", .5); slam("nova", L, n, 3); $("nova").style.transform += " rotate(6deg)"; sx += shake(L, n + .2);
+  }
+  if (k === 2) { sc = "s1"; tt = "t1";
+    const mu = I + cu("mun", 1.5), sg = I + cu("segm", 2.4), na = I + cu("natal", 3.6), co = I + cu("com", 4.1), go = I + cu("go", 4.7);
+    $("f0").className = "f"; $("f1").className = "f" + ((L > mu && L < sg) || (L > na && L < co) ? " on" : ""); $("f2").className = "f" + ((L > sg && L < na) || (L > co && L < go) ? " on" : "");
+    $("v1").textContent = type("Natal", L, na, 14); $("v2").textContent = type("Comércio", L, co, 18);
+    $("go").style.transform = `scale(${1 - .08 * bump(L, go, .3)})`; $("go").style.filter = `brightness(${1 + .5 * bump(L, go, .4)})`;
+    ["c0x","c1x","c2x"].forEach((id, i) => pop(id, L, go + .25 + i * .16, 90)); sx += shake(L, go + .2);
+  }
+  if (k === 3) { sc = "s2"; tt = "t2";
+    $("wire").setAttribute("stroke-dashoffset", -L * 120);
+    const ch = I + cu("consulta", 4), ac = I + cu("chegar", 5.6);
+    [0,1,2].forEach((i) => { const q = ((L * .75 + i / 3) % 1); const e = $("p" + i); e.style.left = (285 + q * 350) + "px"; e.style.opacity = L > .5 ? Math.min(seg(q, 0, .15), 1 - seg(q, .85, 1)) : 0; e.style.transform = `rotate(${Math.sin(q * 6) * 8}deg)`; });
+    $("ndw").style.transform = `scale(${1 + .04 * Math.abs(Math.sin(L * 2.36))})`;
+    pop("tst", L, ch, 20); $("tst").style.display = "inline-flex"; ["m0x","m1x","m2x"].forEach((id, i) => pop(id, L, ac + i * .16, 80));
+  }
+  if (k === 4) { sc = "s3"; tt = "t3";
+    const n = I + cu("num", 6), six = I + cu("seis", 1.9), late = seg(L, n - .6, n - .2);
+    const w = ((L * .55) % 1); $("wave").setAttribute("r", w * 470); $("wave").setAttribute("opacity", 1 - w);
+    for (let i = 0; i < 170; i++) { const lit = seg(L, .3 + ND[i][2] * 2.2, .5 + ND[i][2] * 2.2), glow = Math.max(0, 1 - Math.abs(w - ND[i][2]) * 8); const e = $("n" + i); e.setAttribute("fill", lit > .5 ? (i % 5 === 0 ? "#fff" : "#FF6A33") : "#5b4a43"); e.setAttribute("r", 6 + lit * 3 + glow * 8); }
+    $("net").style.opacity = 1 - .72 * Math.max(seg(L, six - .2, six + .2) * .75, late);
+    const isN = L > n - .4; const a = isN ? n - .3 : six; const q = back(seg(L, a, a + .35)); $("big").style.opacity = clamp(q * 2); $("big").style.transform = `scale(${1.7 - .7 * clamp(q)})`;
+    $("big").textContent = isN ? Math.round(377 * eout(seg(L, a, n + .9))) : "+6 mil"; $("big").style.fontSize = isN ? "340px" : "250px"; $("big").style.top = isN ? "40px" : "230px";
+    $("bigS").style.opacity = clamp(q * 2); $("bigS").style.top = isN ? "410px" : "510px"; $("bigS").innerHTML = isN ? "documentos novos<br><span class='mono' style='font-size:28px;color:#FF6A33'>AVISO DE 16/12/2026</span>" : "sites de sindicatos";
+    [...$("sts").children].forEach((e, i) => { const z = back(seg(L, n + .7 + i * .18, n + 1.1 + i * .18)); e.style.opacity = clamp(z * 2); e.style.transform = `translateY(${(1 - clamp(z)) * 60}px)`; }); sx += shake(L, n + .1) + shake(L, six + .2);
+  }
+  if (k === 5) { sc = "s4"; tt = "t4";
+    const c = I + cu("clique", .9), q = eout(seg(L, c, c + .3)); $("knob").style.left = `calc(${50 * q}% + ${6 * (1 - q)}px)`; $("k0").className = q < .5 ? "on" : ""; $("k1").className = q >= .5 ? "on" : "";
+    let pos = 0; DL.forEach((d, i) => { const e = $("e" + i), mine = d[3], out = seg(L, c + .1, c + .4), y0 = i * 144, y1 = mine ? pos++ * 144 : y0; const m = eout(seg(L, c + .25, c + .7)); e.style.top = (125 + y0 + (y1 - y0) * m) + "px"; e.style.opacity = seg(L, .05 + i * .07, .25 + i * .07) * (mine ? 1 : 1 - out); e.style.transform = mine ? "" : `translateX(${out * 400}px)`; $("g" + i).style.opacity = mine ? seg(L, c + .3, c + .6) : 1; });
+  }
+  if (k === 6) { sc = "s5"; tt = "t5";
+    const m = I + cu("monta", 2.6), g = eout(seg(L, m - .2, m + .25)), q = back(seg(L, .05, .5)); $("pdf").style.opacity = (1 - g) * clamp(q * 2); $("pdf").style.transform = `perspective(900px) rotateY(${L * 70}deg) scale(${(.5 + .5 * clamp(q)) * (1 + g * 1.2)})`;
+    [["l0","rea",4.2],["l1","piso",5],["l2","jor",5.5]].forEach(([id, c, d], i) => { const a = m + .1 + i * .18, z = back(seg(L, a, a + .45)), e = $(id), hi = I + cu(c, d); e.style.top = i * 285 + "px"; e.style.opacity = clamp(z * 2); e.style.transform = `perspective(1200px) rotateX(${(1 - clamp(z)) * -70}deg) scale(${1 + .04 * bump(L, hi, .5)})`; const on = L > hi; e.style.borderColor = on ? "#F15A25" : "rgba(241,90,37,.25)"; e.style.boxShadow = on ? "0 0 50px rgba(241,90,37,.4)" : "none"; });
+  }
+  const lg0 = I + cu("peca", 3.3) - .15;
+  ["x0","x1"].forEach((id, i) => { if (k === 7 && L < lg0) { slam(id, L, i ? I + cu("comece", 1.5) : .05, 2); $(id).style.opacity = $(id).style.opacity * (1 - seg(L, lg0 - .15, lg0)); } else $(id).style.opacity = 0; });
+  if (k === 7) { sx += shake(L, .25) + shake(L, I + cu("comece", 1.5) + .2); isO = L >= lg0; }
+  $("outro").style.opacity = isO ? seg(L, lg0, lg0 + .2) : 0;
+  if (isO) { const o = L - lg0; $("oLogo").style.transform = `scale(${.4 + .6 * back(seg(o, 0, .5))}) rotate(${(1 - eout(seg(o, 0, .5))) * -40}deg)`; $("oRing").style.transform = `rotate(${o * 30}deg) scale(${.6 + .4 * eout(seg(o, 0, .6))})`; $("oCta").style.transform = `scale(${1 + .04 * Math.sin(Math.max(0, o - .6) * 6)})`; }
+  SC.forEach((id) => { const e = $(id); e.style.opacity = id === sc ? fade : 0; if (id === sc) e.style.transform = `scale(${1 + .02 * seg(L, 0, D)})`; });
+  TT.forEach((id) => { $(id).style.opacity = id === tt ? fade : 0; });
+  if (tt) { const p = back(seg(L, .03, .4)); $(tt).style.transform = `translateX(${(1 - p) * -80}px) scale(${1.15 - .15 * clamp(p)})`; $(tt).style.transformOrigin = "0 50%"; }
+  const idx = TT.indexOf(tt); document.querySelectorAll("#dots i").forEach((e, i) => e.className = idx >= 0 && i <= idx ? "on" : "");
+  $("dots").style.opacity = idx >= 0 ? 1 : 0; $("brand").style.opacity = k === 0 || k === 7 ? 0 : 1; $("hud").style.display = k === 0 || k === 7 ? "block" : "none";
+  $("ilu").style.opacity = [1,2,3,5,6].includes(k) ? 1 : 0;
+  document.body.style.transform = `translateX(${sx}px)`;
+  const G = TL.legendas.find((x) => t >= x.ini && t < x.fim); const lg = $("leg");
+  if (G && k > 0 && k < 7) { lg.style.opacity = Math.min(seg(t, G.ini, G.ini + .12), 1 - seg(t, G.fim - .1, G.fim)); lg.firstChild.innerHTML = G.html; } else lg.style.opacity = 0;
+};
+</script></body></html>
