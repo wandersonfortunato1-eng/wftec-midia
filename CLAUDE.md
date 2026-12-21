@@ -277,6 +277,14 @@ Nunca deixe o dia sem post e nunca reposte um vídeo antigo.
 - Trial Reels × normais: sem comparação (nenhum Trial Reels saiu na semana).
 - Conclusão: de novo, Sindicatos + "seu cliente" + número real do D1 rende mais que Double Check. Manter. Os ângulos de 08 a 14/12 podem voltar com vídeo novo quando o limite for resolvido.
 
+**Leitura de 22/12/2026 (Reels de 14/12 a 21/12, via Metricool):**
+- **O limite continua travando tudo:** TODOS os posts agendados pela rotina de 14 a 21/12 (Reels, Trial Reels e Stories, inclusive 18/12 e 21/12) ficaram com status ERROR, "You have reached your Metricool account limit". Nada foi ao ar pela rotina. O Wanderson foi avisado de novo em 21/12.
+- Só saiu o Reels postado à mão em 16/12, "Convenção coletiva: e se a do seu cliente aparecesse em segundos?" (Sindicatos, Busca de Convenções ainda mais completa): **109 visualizações, alcance 82, tempo médio 2,8 s, 1 compartilhamento**, 0 salvamentos.
+- Feed: nenhum post de feed.
+- Seguidores: 486 em todos os dias de 14 a 19/12 (0 ganhos e 0 perdas).
+- Trial Reels × normais: sem comparação (nenhum Trial Reels saiu).
+- Conclusão: de novo, só o que é postado à mão alcança, e Sindicatos + "seu cliente" segue rendendo (82 a 133 de alcance). Manter o gancho. Enquanto o limite não for resolvido no Metricool, os posts agendados não saem.
+
 **Atualização:** o Metricool só tem dados a partir de 29/10. Toda segunda-feira, leia as métricas de Reels da semana anterior com `getAnalyticsDataByMetrics`:
 - Campos: `IGRE02` (data), `IGRE03` (texto), `IGRE23` (visualizações), `IGRE11` (alcance), `IGRE24` (tempo médio), `IGRE27` (retenção), `IGRE21` (compartilhamentos), `IGRE12` (salvamentos).
 - Anote as conclusões aqui e ajuste ganchos e temas.
