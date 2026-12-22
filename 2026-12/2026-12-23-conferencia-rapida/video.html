@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+/*BASE*/
+.kin{position:absolute;inset:0;z-index:4;opacity:0}
+.hq{position:absolute;left:60px;right:60px;text-align:center;font-family:Archivo;font-style:italic;font-weight:900;color:#fff;letter-spacing:-3px;line-height:1.02;opacity:0}
+.fc{position:absolute;width:260px;height:150px;border-radius:18px;background:#F7E3A8;border:2px solid #E2C46E;opacity:0;padding:18px}
+.fc i{display:block;height:14px;border-radius:7px;background:rgba(120,85,10,.25);margin-bottom:12px}
+.fc b{font:600 20px Mono;color:#7a5a10}
+.app{position:relative;width:960px;padding:30px 30px}
+.doc{border-radius:22px;padding:38px 36px;border:2px solid var(--line);background:#fff;margin-bottom:26px;opacity:0;box-shadow:0 10px 26px rgba(60,40,30,.07)}
+.doc .ty{font:600 24px Mono;letter-spacing:2px;color:var(--muted)}
+.doc .ti{font-size:46px;font-weight:700;margin-top:10px;line-height:1.2}
+.doc .su{font-size:28px;color:var(--muted);margin-top:8px}
+.doc.am{background:#FFF6D6;border-color:#E9C866}.doc.am .ty{color:#8A5A0B}
+.doc.vd{background:#EAF7EF;border-color:#9ED3B2}.doc.vd .ty{color:#1E6B3E}
+.doc.az{background:#E9F1FB;border-color:#A9C6EA}.doc.az .ty{color:#2B5C99}
+.tg{display:inline-block;font:700 26px Plex;padding:8px 18px;border-radius:999px;white-space:nowrap;background:#F3EDE9;color:#4a4542}
+.tg.nv{background:var(--ac);color:#fff}.tg.am{background:#FBF0D9;color:#8A5A0B}
+.flt{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
+.flt span{font:600 30px Plex;padding:16px 26px;border-radius:16px;border:2px solid var(--line);background:#fff;color:#4a4542}
+.flt span.on{border-color:var(--ac);background:#FFF1EA;color:var(--act)}
+.lab{font:600 24px Mono;letter-spacing:2px;color:var(--muted);margin-top:30px}
+.sel{display:flex;justify-content:space-between;align-items:center;font-size:32px;padding:20px 24px;border:2px solid var(--line);border-radius:16px;margin-top:14px;background:#FBF8F6}
+.sg{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.sg .s{height:76px;border-radius:14px;background:#fff;border:1px solid var(--line);position:relative;overflow:hidden;opacity:0}
+.sg .s i{display:block;height:16px;background:#EFE9E5}
+.sg .s b{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:var(--ok);opacity:0}
+.btn{display:inline-flex;align-items:center;gap:14px;font:700 34px Plex;padding:22px 34px;border-radius:18px;background:var(--ac);color:#fff}
+.bar{height:14px;border-radius:7px;background:#EFE9E5;overflow:hidden;margin-top:24px}.bar div{height:100%;width:0;background:var(--ac)}
+.cl{border-left:8px solid var(--ac);background:#FFF6F1;border-radius:0 18px 18px 0;padding:26px 28px;margin-top:30px;opacity:0}
+.cl b{font-size:34px;display:block}.cl p{font-size:28px;color:var(--muted);margin-top:10px;line-height:1.35}
+
+.inp{display:flex;align-items:center;gap:18px;font:600 50px Mono;padding:30px 30px;border:3px solid var(--ac);border-radius:20px;background:#fff;margin-top:14px}
+.inp .cur{width:4px;height:56px;background:var(--ac)}
+.cn{border-radius:22px;padding:34px 34px;background:#fff;border:2px solid var(--line);opacity:0;box-shadow:0 10px 26px rgba(60,40,30,.07)}
+.cn .code{font:700 64px Mono;color:var(--act);margin-top:10px}
+.sd{border-radius:22px;padding:34px 34px;background:#fff;border:2px solid var(--line);margin-bottom:24px;opacity:0;box-shadow:0 10px 26px rgba(60,40,30,.07)}
+.sd .ty{font:600 24px Mono;letter-spacing:2px;color:var(--muted)}
+.sd .ti{font-size:42px;font-weight:700;margin-top:10px;line-height:1.2}
+.sd .tg{margin-top:16px;display:inline-block;font:700 28px Plex;padding:10px 20px;border-radius:999px;background:var(--oks);color:#1E6B3E;opacity:0}
+.ex{border-left:8px solid var(--ac);background:#FFF6F1;border-radius:0 18px 18px 0;padding:30px 30px;margin-bottom:22px;opacity:0}
+.ex b{font-size:36px;display:block}
+.nb{text-align:center;opacity:0}.nb .disp{font-size:250px;line-height:1;color:var(--ac)}
+.nb .l1{font-size:52px;font-weight:700;margin-top:16px}.nb .l2{font-size:32px;color:var(--muted);margin-top:12px}
+.ufg{display:grid;grid-template-columns:repeat(9,1fr);gap:10px;margin-top:50px}.ufg span{font:700 26px Mono;padding:12px 0;text-align:center;border-radius:12px;background:#fff;border:2px solid var(--line);color:#4a4542;opacity:0}
+.chute{display:inline-block;margin-top:30px;font:italic 900 56px Archivo;color:var(--bad);opacity:0}.chute s{text-decoration-thickness:6px}.ex p{font-size:30px;color:#4a4542;margin-top:10px;line-height:1.35}
+
+.row{display:flex;align-items:center;justify-content:space-between;gap:18px;border-radius:18px;padding:26px 28px;background:#fff;border:2px solid var(--line);margin-bottom:18px;opacity:0}
+.row b{font-size:32px}
+.col{border-radius:22px;padding:28px 30px;background:#fff;border:2px solid var(--line);margin-bottom:20px;opacity:0;box-shadow:0 10px 26px rgba(60,40,30,.07)}
+.col .h{display:flex;align-items:center;gap:16px;font:700 30px Plex}
+.col .h i{font-style:normal;flex:none;width:52px;height:52px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font:italic 900 30px Archivo}
+.col .l{font-size:28px;color:#4a4542;margin-top:12px;line-height:1.4}
+.col .l span.k{font:600 22px Mono;color:var(--muted);letter-spacing:1px;margin-right:10px}
+.col.on{border-color:var(--ac);background:#FFF8F4}
+.cand{display:flex;align-items:center;gap:22px;border-radius:20px;padding:26px 28px;background:#fff;border:2px solid var(--line);margin-bottom:18px;opacity:0}
+.cand .kb{flex:none;width:72px;height:72px;border-radius:14px;border:3px solid #CFC5BE;border-bottom-width:7px;background:#FBF8F6;display:grid;place-items:center;font:700 36px Mono}
+.cand b{font-size:32px;display:block}.cand small{font-size:24px;color:var(--muted)}
+.cand.on{border-color:var(--ok);background:#EAF7EF}.cand.on .kb{border-color:var(--ok);color:var(--ok)}
+.keys{display:flex;justify-content:center;gap:22px;margin-top:34px}
+.keys span{min-width:110px;height:110px;padding:0 26px;border-radius:20px;border:3px solid #CFC5BE;border-bottom-width:9px;background:#fff;display:grid;place-items:center;font:700 48px Mono;opacity:0}
+.keys span.on{border-color:var(--ac);background:var(--ac);color:#fff}
+.keys span.w{font:700 34px Plex}
+</style></head><body>
+<div id="bgnum"></div>
+<div id="dark"></div>
+<div id="brand"><span id="mini"></span><span>WF<b>tec</b></span></div>
+<div id="dots"><i></i><i></i><i></i><i></i></div>
+
+<div class="kin" id="hook">
+  <div id="fcs"></div>
+  <div class="hq" id="hq1" style="top:420px;font-size:116px;text-shadow:0 0 30px #141312">Sua carteira tem <span style="color:var(--ac)">empresa</span></div>
+  <div class="hq" id="hq2" style="top:1060px;font-size:110px;text-shadow:0 0 30px #141312,0 0 30px #141312">com sindicato <span style="color:var(--ac)">a conferir?</span></div>
+</div>
+
+<div id="ttl">
+  <div class="tt" id="t1"><div class="big">01</div><div class="k">CONFERÊNCIA RÁPIDA</div><div class="n">Uma empresa <em>por vez.</em></div><div class="d">Na carteira, em Minhas empresas.</div></div>
+  <div class="tt" id="t2"><div class="big">02</div><div class="k">PROVA DO VÍNCULO</div><div class="n">Três <em>colunas.</em></div><div class="d">Receita, enquadramento e convenção.</div></div>
+  <div class="tt" id="t3"><div class="big">03</div><div class="k">NO TECLADO</div><div class="n">1, 2 <em>ou P.</em></div><div class="d">É este, pular ou desfazer.</div></div>
+  <div class="tt" id="t4"><div class="big">04</div><div class="k">ACERVO</div><div class="n">Convenções <em>vigentes.</em></div><div class="d">Número real do acervo.</div></div>
+</div>
+
+<div id="stage">
+  <div class="sc" id="s1">
+    <div class="lab" style="margin:0 0 24px 6px;font-size:34px">MINHAS EMPRESAS</div>
+    <div class="row" id="r0"><span class="mask" style="width:330px"></span><span class="tg am">A conferir</span></div>
+    <div class="row" id="r1"><span class="mask" style="width:260px"></span><span class="tg am">A conferir</span></div>
+    <div class="row" id="r2"><span class="mask" style="width:300px"></span><span class="tg am">Fora da base</span></div>
+    <div class="row" id="r3"><span class="mask" style="width:240px"></span><span class="tg am">A conferir</span></div>
+    <div class="row" id="r4"><span class="mask" style="width:310px"></span><span class="tg am">A conferir</span></div>
+    <div style="text-align:center"><span class="chute" id="ch1">Fica para depois…</span></div>
+  </div>
+  <div class="sc" id="s2">
+    <div class="card app" id="app2">
+      <div style="display:flex;justify-content:space-between;align-items:center"><div class="lab" style="margin:0">CONFERÊNCIA RÁPIDA</div><span class="tg nv">Empresa 3 de 12</span></div>
+      <div style="margin-top:24px"><span class="mask" style="width:420px;height:46px"></span></div>
+      <div class="bar"><div id="bBar"></div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:30px">
+        <div class="col" id="q0" style="margin:0;text-align:center"><div class="h" style="justify-content:center"><i>1</i></div><div class="l">Receita</div></div>
+        <div class="col" id="q1" style="margin:0;text-align:center"><div class="h" style="justify-content:center"><i>2</i></div><div class="l">Enquadramento</div></div>
+        <div class="col" id="q2" style="margin:0;text-align:center"><div class="h" style="justify-content:center"><i>3</i></div><div class="l">Convenção</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sc" id="s3">
+    <div class="col" id="c0"><div class="h"><i>1</i>O que a Receita diz</div><div class="l"><span class="k">CNPJ</span><span class="mask" style="width:260px"></span> · matriz<br><span class="k">CNAE</span>4711-3/02 · <span class="k">MUNICÍPIO</span>Natal/RN</div></div>
+    <div class="col" id="c1"><div class="h"><i>2</i>O que o enquadramento concluiu</div><div class="l"><span class="k">LABORAL</span>Empregados no comércio<br><span class="k">PATRONAL</span>Comércio varejista</div></div>
+    <div class="col" id="c2"><div class="h"><i>3</i>O que a convenção diz</div><div class="l"><span class="k">CCT</span>vigente · <span class="k">CLÁUSULA 1ª</span>abrange Natal/RN</div><span class="tg" style="margin-top:14px;background:var(--oks);color:#1E6B3E">✓ Base ok (CNES)</span></div>
+  </div>
+  <div class="sc" id="s4">
+    <div class="lab" style="margin:0 0 20px 6px;font-size:34px">É ESTE?</div>
+    <div class="cand" id="k0"><div class="kb">1</div><div><b>Sind. dos Empregados no Comércio</b><small>laboral · convenção vigente</small></div></div>
+    <div class="cand" id="k1"><div class="kb">2</div><div><b>Sind. dos Trabalhadores em Supermercados</b><small>laboral · convenção vigente</small></div></div>
+    <div class="keys"><span id="y0">1</span><span id="y1">2</span><span id="y2">P</span><span id="y3" class="w">↶ Desfazer</span></div>
+  </div>
+  <div class="sc" id="s5">
+    <div class="nb" id="nb"><div class="disp">+<span id="nbn">9</span> mil</div><div class="l1">convenções coletivas vigentes</div><div class="l2">no acervo da ferramenta de Sindicatos da WFtec</div></div>
+    <div class="ufg" id="ufg"></div>
+  </div>
+</div>
+<div id="outro">
+  <div class="abs" id="oLogo" style="left:390px;top:280px;width:300px;height:300px"></div>
+  <div class="abs" id="oTxt" style="left:60px;right:60px;top:620px;text-align:center">
+    <div class="disp" style="font-size:150px">WF<em>tec</em></div>
+    <div style="font-size:38px;color:var(--muted);margin-top:10px">Ferramenta de Sindicatos · carteira conferida</div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:40px" id="oList"><span class="chip ac" style="font-size:26px;padding:10px 20px">Conferência rápida</span><span class="chip" style="font-size:26px;padding:10px 20px">Prova em 3 colunas</span><span class="chip" style="font-size:26px;padding:10px 20px">Teclas 1, 2 e P</span><span class="chip ok" style="font-size:26px;padding:10px 20px">Desfazer</span><span class="chip" style="font-size:26px;padding:10px 20px">+9 mil convenções vigentes</span></div>
+    <div style="margin-top:50px;display:inline-flex;align-items:center;gap:16px;background:var(--ac);color:#fff;font-size:44px;font-weight:700;padding:28px 44px;border-radius:24px;box-shadow:0 18px 40px rgba(241,90,37,.35)" id="oCta">Chama no WhatsApp (link na bio)</div>
+    <div class="mono" style="font-size:38px;color:var(--act);margin-top:30px">wftec.com.br</div>
+  </div>
+</div>
+<div class="ilu" id="ilu">exemplos ilustrativos</div>
+<div id="leg"><span></span></div>
+<div id="flash"></div>
+<script>
+const LOGO = `__LOGO__`;
+const TL = __TIMELINE__;
+const I = TL.ini, C = TL.cue || {};
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const eout = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const back = (x) => { x = clamp(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const sz = (w) => LOGO.replace("<svg ", `<svg style="width:${w}px;height:${w}px" `);
+$("mini").innerHTML = sz(52); $("oLogo").innerHTML = sz(300);
+const pop = (id, t, a, dy = 40) => { const q = back(seg(t, a, a + .4)); const e = $(id); e.style.opacity = clamp(q * 1.6); e.style.transform = `translateY(${(1 - clamp(q)) * dy}px) scale(${.94 + .06 * clamp(q)})`; return q; };
+const slam = (id, t, a, s0 = 1.8) => { const q = back(seg(t, a, a + .3)); const e = $(id); e.style.opacity = clamp(q * 2.5); e.style.transform = `scale(${s0 - (s0 - 1) * clamp(q)})`; return q; };
+const shake = (t, a) => { const d = t - a; return d > 0 && d < .25 ? Math.sin(d * 90) * 12 * (1 - d / .25) : 0; };
+const cu = (k, d) => (C[k] !== undefined ? C[k] : d);
+{ const W = ["CCT", "ACT", "aditivo", "piso", "cláusula", "RN", "SP", "sindicato", "data-base"]; let s = ""; for (let r = 0; r < 60; r++) { let l = ""; for (let c = 0; c < 9; c++) l += (((r * 7 + c * 13) % 5 === 0) ? W[(r + c) % W.length] : String((r * 9301 + c * 49297) % 99999).padStart(5, "0")) + "   "; s += l + "\n"; } $("bgnum").textContent = s; }
+const NF = 12;
+$("fcs").innerHTML = Array.from({ length: NF }, (_, i) => `<div class="fc" id="m${i}" style="left:${30 + (i * 317) % 760}px;top:${110 + (i * 461) % 1550}px"><i style="width:${60 + (i * 37) % 35}%"></i><i style="width:40%"></i><b>${i % 3 ? "A CONFERIR" : "FORA DA BASE?"}</b></div>`).join("");
+const UFS = "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split(" "); $("ufg").innerHTML = UFS.map((u, i) => `<span id="u${i}">${u}</span>`).join("");
+const SC = ["s1", "s2", "s3", "s4", "s5"], TT = ["t1", "t2", "t3", "t4"];
+window.render = function (t) {
+  const S = TL.seg; let k = 0; for (let i = 0; i < S.length; i++) if (t >= S[i].ini) k = i;
+  const L = t - S[k].ini, D = S[k].fim - S[k].ini;
+  const fade = Math.min(seg(L, 0, .2), 1 - seg(t, S[k].fim - .18, S[k].fim));
+  let fl = 0; for (let i = 1; i < S.length; i++) { const d = t - S[i].ini; if (d >= 0 && d < .22) fl = Math.max(fl, 1 - d / .22); } $("flash").style.opacity = fl * .85;
+  $("bgnum").style.transform = `translateY(${-(t * 22) % 400}px)`;
+  let sx = 0, sc = null, tt = null, isO = false;
+  if (k === 0) {
+    $("hook").style.opacity = 1 - seg(L, D - .2, D);
+    for (let i = 0; i < NF; i++) { const a = .05 + i * .1; const q = back(seg(L, a, a + .3)); const e = $("m" + i); e.style.opacity = clamp(q * 2) * .22; e.style.transform = `scale(${.7 + .3 * clamp(q)}) rotate(${((i % 5) - 2) * 4}deg) translateY(${-L * 16}px)`; }
+    const q1 = back(seg(L, 0, .35)); $("hq1").style.opacity = clamp(q1 * 2.5); $("hq1").style.transform = `scale(${1.25 - .25 * clamp(q1)})`;
+    slam("hq2", L, I + cu("sind", 1.6), 1.5); sx += shake(L, I + cu("sind", 1.6) + .2);
+  } else $("hook").style.opacity = 0;
+  $("dark").style.opacity = k === 0 ? 1 : 0;
+  if (k === 1) { sc = "s1";
+    for (let i = 0; i < 5; i++) pop("r" + i, L, .15 + i * .3, 40);
+    slam("ch1", L, I + cu("dep", 3.6), 1.6); sx += shake(L, I + cu("dep", 3.6) + .2);
+  }
+  if (k === 2) { sc = "s2"; tt = "t1";
+    pop("app2", L, .1, 40);
+    $("bBar").style.width = (100 * (3 / 12) * eout(seg(L, I + cu("vez", 3.0), I + cu("vez", 3.0) + .6))) + "%";
+    for (let i = 0; i < 3; i++) pop("q" + i, L, I + cu("tres", 4.8) + i * .2, 30);
+  }
+  if (k === 3) { sc = "s3"; tt = "t2";
+    [cu("rec", .3), cu("enq", 1.6), cu("conv", 3.2)].forEach((a, i) => { pop("c" + i, L, I + a, 50); $("c" + i).className = "col" + ((L > I + a && (i === 2 || L < I + [cu("enq", 1.6), cu("conv", 3.2)][i])) ? " on" : ""); });
+  }
+  if (k === 4) { sc = "s4"; tt = "t3";
+    pop("k0", L, .1, 40); pop("k1", L, .3, 40);
+    const e1 = I + cu("um", 1.2), e2 = I + cu("pe", 3.0), e3 = I + cu("desf", 4.4);
+    pop("y0", L, .5, 20); pop("y1", L, .6, 20); pop("y2", L, .7, 20); pop("y3", L, .8, 20);
+    $("y0").className = (L > e1 && L < e1 + .9) ? "on" : ""; $("k0").className = "cand" + (L > e1 ? " on" : "");
+    $("y2").className = (L > e2 && L < e2 + .9) ? "on" : "";
+    $("y3").className = "w" + ((L > e3) ? " on" : "");
+  }
+  if (k === 5) { sc = "s5"; tt = "t4";
+    slam("nb", L, I + cu("nove", .9), 1.4); $("nbn").textContent = String(Math.max(1, Math.round(9 * eout(seg(L, I + cu("nove", .9), I + cu("nove", .9) + .6)))));
+    for (let i = 0; i < 27; i++) { const a = I + cu("nove", .9) + .5 + i * .05; $("u" + i).style.opacity = seg(L, a, a + .25); }
+  }
+  if (k === 6) isO = L >= .25;
+  $("outro").style.opacity = isO ? seg(L, .25, .55) : 0;
+  if (isO) { const o = L - .25; $("oLogo").style.transform = `scale(${.4 + .6 * back(seg(o, 0, .6))}) rotate(${(1 - eout(seg(o, 0, .6))) * -40}deg)`; [...$("oList").children].forEach((e, i) => { const q = back(seg(o, .3 + i * .15, .6 + i * .15)); e.style.opacity = clamp(q * 2); e.style.transform = `scale(${1.4 - .4 * clamp(q)})`; }); $("oCta").style.transform = `scale(${1 + .05 * Math.sin(Math.max(0, o - 1) * 6)})`; }
+  SC.forEach((id) => { const e = $(id); e.style.opacity = id === sc && !isO ? fade : 0; if (id === sc) e.style.transform = `scale(${1 + .02 * seg(L, 0, D)})`; });
+  TT.forEach((id) => { $(id).style.opacity = id === tt && !isO ? fade : 0; });
+  if (tt) { const p = back(seg(L, .05, .45)); $(tt).style.transform = `translateX(${(1 - p) * -50}px) scale(${1.12 - .12 * clamp(p)})`; $(tt).style.transformOrigin = "0 50%"; }
+  const idx = TT.indexOf(tt); document.querySelectorAll("#dots i").forEach((e, i) => e.className = idx >= 0 && i <= idx ? "on" : "");
+  $("dots").style.opacity = idx >= 0 && !isO ? 1 : 0;
+  $("brand").style.opacity = k === 0 || isO ? 0 : 1;
+  $("ilu").style.opacity = (k >= 1 && k <= 4) ? 1 : 0;
+  document.body.style.transform = `translateX(${sx}px)`; document.documentElement.style.background = k === 0 ? "#141312" : "#F6F2EF";
+  const G = TL.legendas.find((x) => t >= x.ini && t < x.fim); const lg = $("leg");
+  if (G && !isO) { lg.style.opacity = Math.min(seg(t, G.ini, G.ini + .12), 1 - seg(t, G.fim - .1, G.fim)); lg.firstChild.innerHTML = G.html; } else lg.style.opacity = 0;
+};
+</script></body></html>
