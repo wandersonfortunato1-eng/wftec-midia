@@ -24,7 +24,12 @@ jobs:
             while IFS= read -r l || [ -n "$l" ]; do
               [ -z "$l" ] && continue
               i=$((i+1))
-              edge-tts --voice pt-BR-AntonioNeural --rate=+14% --pitch=+2Hz --text "$l" --write-media "$d/fala$i.mp3"
+              ok=0
+              for t in 1 2 3 4 5; do
+                if edge-tts --voice pt-BR-AntonioNeural --rate=+14% --pitch=+2Hz --text "$l" --write-media "$d/fala$i.mp3" && [ -s "$d/fala$i.mp3" ]; then ok=1; break; fi
+                echo "tentativa $t falhou (fala $i), nova tentativa em $((t*20)) s"; sleep $((t*20))
+              done
+              [ $ok = 1 ] || { rm -f "$d"/fala*.mp3; exit 1; }
             done < "$d/falas.txt"
             echo "$d: $i falas"
           done
